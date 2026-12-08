@@ -6,7 +6,7 @@
 <title>İngilizce Yolu · A1 → B1</title>
 <meta name="claude:search" content="A Turkish-language English learning app from level A1 to B1. Learners study grammar lessons explained in Turkish, practise vocabulary with spaced-repetition flashcards, typing, dictation, sentence building and pronunciation drills, read graded texts with tap-to-hear words, and browse travel phrasebooks for airports, hotels and restaurants. Clean mobile layout with a bottom tab bar, daily goal ring and streak.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f5f6b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f6c66b' font-family='Arial' font-weight='bold'%3EEn%3C/text%3E%3C/svg%3E">
 <style>:root{--bg:#f6f3ec;--card:#fff;--ink:#1d2a33;--mut:#6b7780;--line:#e6e0d4;--pri:#1f5f6b;--pri2:#2b7d8b;--acc:#e3a33b;--ok:#2e8b57;--okbg:#e5f4ea;--bad:#c4473a;--badbg:#fbe9e6;--r:16px;--sh:0 2px 10px rgba(30,40,50,.07)}
 body.dark{--bg:#12191d;--card:#1b252b;--ink:#e8ecee;--mut:#93a1a9;--line:#2a363d;--pri:#4fb0bf;--pri2:#62c3d2;--okbg:#18352a;--badbg:#3a1f1c;--sh:none}
@@ -16,8 +16,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,select{font:inherit;color:var(--ink)}
 #app{max-width:680px;margin:0 auto;padding:0 14px 96px}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 2px 8px}
+.brand-logo{width:42px;height:42px;flex:none;border-radius:12px;box-shadow:0 2px 7px rgba(15,55,80,.18)}
 header.top h1{font-size:19px;margin:0;flex:1;letter-spacing:.2px}
-.brand-logo{width:38px;height:38px;flex:none;border-radius:11px;box-shadow:0 2px 7px rgba(15,55,80,.18)}
 header.top h1 span{color:var(--acc)}
 .iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--card);box-shadow:var(--sh)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
@@ -145,67 +145,9 @@ body.dark .word-visual{background:linear-gradient(145deg,#203b3d,#403522)}
 body.dark .pic-stage{background:linear-gradient(145deg,#203b3d,#403522)}
 .pic-choice{display:flex;align-items:center;gap:12px}.pic-choice .word-visual{width:38px;height:38px;font-size:22px;border-radius:10px}
 @media(max-width:390px){.word-visual{width:42px;height:42px;font-size:24px}.flash .fc{min-height:245px}}
-
-/* Dashboard / personal learning hub */
-.dash-welcome{padding:10px 4px 2px}
-.dash-kicker,.dash-eyebrow{font-size:10px;letter-spacing:1.15px;font-weight:800;opacity:.78}
-.dash-date{font-size:12px;color:var(--mut);margin-top:5px;text-transform:capitalize}
-.dash-welcome h2{font-size:23px;line-height:1.25;margin:7px 0 5px}
-.dash-welcome p{font-size:13px;color:var(--mut);margin:0}
-.dash-goal{padding:18px}
-.dash-goal-top{display:flex;flex-direction:column;gap:12px}
-.dash-goal-title{font-size:18px;font-weight:750;margin:3px 0}
-.dash-streak{font-size:12px;margin-top:6px}
-.dash-progress{height:8px;background:rgba(255,255,255,.25);border-radius:20px;overflow:hidden}
-.dash-progress i{display:block;height:100%;background:#f6c66b;border-radius:20px}
-.dash-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 22px}
-.dash-stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 4px;text-align:center;min-width:0}
-.dash-stat span{display:block;font-size:17px}
-.dash-stat b{display:block;font-size:19px;color:var(--pri);line-height:1.5}
-.dash-stat small{display:block;font-size:10px;color:var(--mut);line-height:1.2}
-.dash-section-head{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:20px 3px 8px}
-.dash-section-head h2{font-size:18px;margin:3px 0 0}
-.dash-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.dash-learning-card{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;min-height:145px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;box-shadow:var(--sh)}
-.dash-learning-card:active{transform:scale(.985)}
-.dash-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
-.dash-learning-card b{font-size:14px;margin-top:3px}
-.dash-learning-card small{font-size:11px;color:var(--mut);line-height:1.35;padding-right:8px}
-.dash-arrow{position:absolute;right:12px;bottom:10px;font-size:22px;color:var(--mut)}
-.dash-daily-task{border:1px solid var(--line)}
-.dash-task-row{display:flex;gap:12px;align-items:flex-start;margin-top:8px}
-.dash-task-icon{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:25px;flex:none}
-.dash-task-row b{font-size:15px}
-.dash-task-row p{font-size:13px;color:var(--mut);margin:3px 0 5px}
-.dash-text-button{color:var(--pri);font-weight:700;font-size:13px;padding:2px 0}
-.dash-review{border:1px solid var(--line)}
-.dash-levels{display:grid;gap:12px;margin-top:15px}
-.level-progress .bar{margin-top:6px}
-.level-progress .bar i{background:var(--pri2)}
-.dash-week{height:88px;margin-top:14px;align-items:flex-end}
-.dash-week .weekday{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:4px}
-.dash-week .weekday i{width:70%;max-width:28px;background:var(--pri2);border-radius:7px 7px 2px 2px;min-height:3px}
-.dash-week .weekday span{font-size:10px;color:var(--mut)}
-.dash-next-button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 0 0}
-.dash-next-button .dash-arrow{position:static}
-.dash-next-button b,.dash-next-button small{display:block}
-.dash-next-button small{font-size:12px;color:var(--mut);margin-top:3px}
-.dash-tip p{margin:8px 0 0;font-size:14px}
-@media(max-width:370px){.dash-stat-grid{gap:5px}.dash-stat small{font-size:9px}.dash-stat b{font-size:17px}.dash-learning-card{padding:11px;min-height:150px}}
-
-
-/* Offline phrase scene illustrations */
-.phrase-scene{overflow:hidden;background:linear-gradient(140deg,var(--card),var(--bg));border:1px solid var(--line)}
-.phrase-scene-art{display:flex;align-items:center;justify-content:center;gap:14px;min-height:104px;margin:-16px -16px 14px;padding:18px;background:linear-gradient(120deg,rgba(31,95,107,.13),rgba(227,163,59,.16))}
-.phrase-scene-art span{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--card);font-size:30px;box-shadow:var(--sh)}
-.phrase-scene-art span:nth-child(2){transform:translateY(-8px) scale(1.12)}
-.phrase-scene-label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--pri)}
-.phrase-scene h2{margin:4px 0}
-.phrase-visual{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--bg);font-size:23px;flex:none}
-
 </style></head>
 <body>
-<div id="app"><header class="top"><img class="brand-logo" src="logo.svg" alt="English Academy"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
+<div id="app"><header class="top"><img class="brand-logo" src="logo.svg" alt="İngilizce Yolu"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
 <nav class="tabs"><div class="in"></div></nav>
 <div id="runner"><div class="rtop"><button class="iconbtn" id="rclose">✕</button><div class="prog"><i id="rprog"></i></div></div><div class="rbody" id="rbody"></div><div class="rfoot" id="rfoot"></div></div>
 <div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
@@ -1823,59 +1765,48 @@ function loadVoices(){VOICES=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.
 if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function voice(){
  const s=S.settings;let v=VOICES.find(v=>v.voiceURI===s.voice);
- if(!v)v=VOICES.find(v=>v.lang.replace("_","-")===s.accent&&/google|natural|enhanced|premium/i.test(v.name))||VOICES.find(v=>v.lang.replace("_","-")===s.VIEWS.home=()=>{
- const due=dueItems().length,nw=newWords(S.settings.newPerDay).length,nl=nextLesson();
- const learned=WORDS.filter(w=>status(w.id)===2).length,seenW=WORDS.filter(w=>card(w.id)).length;
- const lessonsDone=ALLG.filter(g=>S.lessons[g.id]&&S.lessons[g.id].done).length;
- const doneToday=!!S.daily[dayKey()];
- const goal=Math.max(1,S.settings.goal||30),xp=todayXP(),pct=Math.min(100,Math.round(xp/goal*100));
- const dn=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
- let week="",weekTotal=0,weekDays=0,maxWeek=goal;
- const n=dayNum();
- for(let i=6;i>=0;i--){const v=S.xp[dayKey(n-i)]||0;weekTotal+=v;if(v>0)weekDays++;maxWeek=Math.max(maxWeek,v)}
- for(let i=6;i>=0;i--){const v=S.xp[dayKey(n-i)]||0;const d=new Date((n-i)*86400000);week+='<div class="weekday"><i style="height:'+Math.max(4,Math.round(v/maxWeek*56))+'px"></i><span>'+dn[d.getUTCDay()]+'</span></div>'}
- let lv="";
- LEVELS.forEach(L=>{const ws=WORDS.filter(w=>w.lvl===L),gs=ALLG.filter(g=>g.lvl===L);const total=ws.length+gs.length*8;const done=ws.filter(w=>status(w.id)===2).length+gs.filter(g=>S.lessons[g.id]&&S.lessons[g.id].done).length*8;const p=total?Math.round(done/total*100):0;lv+='<div class="level-progress"><div class="row"><span class="lvl '+L+'">'+L+'</span><span class="grow small muted">'+(L==="A1"?"Başlangıç":L==="A2"?"Temel":"Orta seviye")+'</span><b class="small">'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'});
- const date=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
- const tips=[
-  ["phr","🗣️","Bugünün konuşma görevi","Bir mekân seç; beş kalıp ifadeyi dinle ve sesli tekrar et.","Kalıp ifadeleri aç"],
-  ["read","🎧","Bugünün dinleme görevi","Kısa bir metni önce dinle, sonra İngilizce cümleleri sesli oku.","Dinleme ve okuma"],
-  ["gram","📘","Bugünün gramer görevi","Bir gramer dersini tamamla ve örnek cümleleri kendi sesinle tekrar et.","Gramer çalış"],
-  ["words","🔤","Bugünün kelime görevi","Beş yeni kelime öğren; her biriyle kendi cümleni kur.","Kelime öğren"]
- ];
- const tip=tips[dayNum()%tips.length];
- main().innerHTML=
- '<section class="dash-welcome"><div class="dash-kicker">İNGİLİZCE YOLU · KİŞİSEL ÖĞRENME MERKEZİN</div><div class="dash-date">'+date+'</div><h2>Bugün İngilizceni biraz daha geliştirelim! 👋</h2><p>Her gün küçük bir adım, zamanla büyük bir ilerleme.</p></section>'+
- '<section class="card hero dash-goal"><div class="dash-goal-top"><div class="ringwrap">'+ringSVG(xp,goal)+'<div class="grow"><div class="dash-eyebrow">GÜNLÜK HEDEF</div><div class="dash-goal-title">'+(pct>=100?"Harika! Günlük hedef tamam. 🌟":"Bugünkü öğrenme yolculuğun")+'</div><div class="muted small">'+xp+' / '+goal+' XP · '+pct+'% tamamlandı</div><div class="dash-streak">🔥 '+streak()+' günlük çalışma serisi</div></div></div><div class="dash-progress"><i style="width:'+pct+'%"></i></div></div><button class="btn big acc" id="startDaily">'+(doneToday?"▶ Bir tur daha çalış":"▶ Günlük çalışma programını başlat")+'</button></section>'+
- '<div class="dash-stat-grid"><div class="dash-stat"><span>📚</span><b>'+learned+'</b><small>Öğrenilen kelime</small></div><div class="dash-stat"><span>🔁</span><b>'+due+'</b><small>Tekrar bekleyen</small></div><div class="dash-stat"><span>📘</span><b>'+lessonsDone+'/'+ALLG.length+'</b><small>Tamamlanan gramer</small></div><div class="dash-stat"><span>🏆</span><b>'+totalXP()+'</b><small>Toplam XP</small></div></div>'+
- '<div class="dash-section-head"><div><div class="dash-eyebrow">HIZLI ERİŞİM</div><h2>Ne çalışmak istersin?</h2></div><span class="small muted">Öğrenme alanları</span></div>'+
- '<div class="dash-learning-grid">'+
- '<button class="dash-learning-card" data-go="words"><span class="dash-icon" style="background:#e8f2ff">🔤</span><b>Kelime öğren</b><small>Görsel kartlar, kelime hazinesi ve kişisel sözlük</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="gram"><span class="dash-icon" style="background:#e9f6ec">📘</span><b>Gramer akademisi</b><small>Türkçe anlatım, örnekler ve konu testleri</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="read"><span class="dash-icon" style="background:#f1eaff">🎧</span><b>Dinleme ve okuma</b><small>Sesli metinler, hikâyeler ve anlama çalışmaları</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="prac"><span class="dash-icon" style="background:#fff1df">🗣️</span><b>Konuşma ve telaffuz</b><small>Sesli tekrar, telaffuz ve cümle alıştırmaları</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="phr"><span class="dash-icon" style="background:#ffeaf0">🖼️</span><b>Gerçek hayat diyalogları</b><small>Mekânlara göre kalıp ifadeler ve günlük konuşma</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="prac"><span class="dash-icon" style="background:#e5f5f4">✍️</span><b>Yazma ve cümle kurma</b><small>Kelime yazma, cümle sıralama ve dikte</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="prac"><span class="dash-icon" style="background:#fff5d9">🎯</span><b>Sınav ve test merkezi</b><small>Karışık alıştırmalar ve bilgini ölçme</small><span class="dash-arrow">›</span></button>'+
- '<button class="dash-learning-card" data-go="prac"><span class="dash-icon" style="background:#eeeefb">🧠</span><b>Akıllı tekrar</b><small>Tekrarı gelen kelimeler ve zorlandığın sorular</small><span class="dash-arrow">›</span></button>'+
- '</div>'+
- '<section class="card dash-daily-task"><div class="dash-eyebrow">BUGÜNÜN ÖNERİSİ</div><div class="dash-task-row"><div class="dash-task-icon">'+tip[1]+'</div><div class="grow"><b>'+tip[2]+'</b><p>'+tip[3]+'</p><button class="dash-text-button" id="dailyTipGo">'+tip[4]+' →</button></div></div></section>'+
- (due?'<section class="card dash-review"><div class="row"><div class="grow"><div class="dash-eyebrow">UNUTMADAN TEKRAR ET</div><b>'+due+' kelime ve ifade tekrarını bekliyor</b><div class="small muted">Aralıklı tekrar sistemi öğrenmeni kalıcı hâle getirmeye yardımcı olur.</div></div><button class="btn" id="revNow">Tekrar et</button></div></section>':'<section class="card dash-review"><div class="row"><span style="font-size:28px">✨</span><div><b>Şimdilik tekrar bekleyen kart yok.</b><div class="small muted">Yeni kelimeler öğrenerek devam edebilirsin.</div></div></div></section>')+
- '<div class="dash-section-head"><div><div class="dash-eyebrow">GELİŞİMİN</div><h2>İlerlemeni takip et</h2></div></div>'+
- '<section class="card"><div class="row"><div class="grow"><b>Seviye ilerlemesi</b><div class="small muted">Mevcut içerik kütüphanendeki ders ve kelimeler</div></div><span class="lvl '+S.settings.level+'">'+S.settings.level+'</span></div><div class="dash-levels">'+lv+'</div><div class="small muted" style="margin-top:10px">Şu an uygulamadaki tamamlanmış ders içeriği A1–B1 aralığındadır. Üst seviyeler yeni içeriklerle aşamalı olarak genişletilecektir.</div></section>'+
- '<section class="card"><div class="row"><div class="grow"><b>Son 7 gün</b><div class="small muted">'+weekDays+' gün çalışma · '+weekTotal+' XP</div></div><span style="font-size:24px">📈</span></div><div class="week dash-week">'+week+'</div></section>'+
- '<section class="card dash-next"><div class="dash-eyebrow">KALDIĞIN YERDEN DEVAM ET</div>'+(nl?'<button class="dash-next-button" id="goLesson"><span class="dash-icon" style="background:#e9f6ec">📖</span><span class="grow"><b>'+esc(nl.t)+'</b><small>'+esc(nl.s)+' · '+nl.lvl+'</small></span><span class="dash-arrow">›</span></button>':'<div class="small muted">Mevcut gramer derslerini tamamladın. Yeni dersler eklendikçe burada görünecek.</div>')+'</section>'+
- '<section class="card dash-tip"><div class="dash-eyebrow">💡 GÜNÜN ÖĞRENME İPUCU</div><p>'+TIPS[dayNum()%TIPS.length]+'</p></section>'+
- (!isStandalone()?'<section class="card row"><div style="font-size:30px">📲</div><div class="grow"><b>Uygulamayı telefonuna ekle</b><div class="small muted">Ana ekrandan hızlıca aç ve çevrimdışı çalış.</div></div><button class="btn" id="instB">Kur</button></section>':'');
- $("#startDaily").onclick=()=>runQueue(buildDaily(),{title:"Günlük çalışma",daily:true});
- const r=$("#revNow");if(r)r.onclick=()=>runQueue(buildFromItems(dueItems().slice(0,20),["auto"]),{title:"Akıllı tekrar"});
- const ib=$("#instB");if(ib)ib.onclick=installApp;
- const g=$("#goLesson");if(g&&nl)g.onclick=()=>{nav("gram");openLesson(nl.id)};
- const tg=$("#dailyTipGo");if(tg)tg.onclick=()=>nav(tip[0]);
- $$("[data-go]").forEach(b=>b.onclick=()=>nav(b.dataset.go));
-};
+ if(!v)v=VOICES.find(v=>v.lang.replace("_","-")===s.accent&&/google|natural|enhanced|premium/i.test(v.name))||VOICES.find(v=>v.lang.replace("_","-")===s.accent)||VOICES[0];
+ return v;
+}
+function speak(text,opt={}){
+ if(!("speechSynthesis" in window)){toast("Bu cihazda sesli okuma desteklenmiyor");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);const v=voice();
+ if(v)u.voice=v;u.lang=v?v.lang:S.settings.accent;
+ u.rate=opt.slow?Math.max(.5,S.settings.rate*.6):S.settings.rate;
+ if(opt.onend){u.onend=opt.onend;u.onerror=opt.onend}
+ speechSynthesis.speak(u);return u;
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-="42" y="56" text-anchor="middle" fill="#d8eef1" font-size="10">/ ${max} XP</text></svg>`}
+/* ================= kelime sarma ================= */
+function wrap(text){
+ return String(text).split(/([A-Za-z][A-Za-z'’]*)/).map((p,i)=>i%2?`<span class="w">${p}</span>`:esc(p)).join("");
+}
+function spk(text,cls=""){return `<button class="spk ${cls}" data-say="${esc(text)}" aria-label="Dinle">🔊</button>`}
+function slow(text){return `<button class="spk sm" data-slow="${esc(text)}" aria-label="Yavaş">🐢</button>`}
+let toastT;
+function toast(html,ms=3200){const t=$("#toast");t.innerHTML=html;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms)}
+document.addEventListener("click",e=>{
+ const s=e.target.closest("[data-say]");if(s){e.stopPropagation();speak(s.dataset.say);return}
+ const sl=e.target.closest("[data-slow]");if(sl){e.stopPropagation();speak(sl.dataset.slow,{slow:true});return}
+ const w=e.target.closest(".w");
+ if(w){const word=w.textContent;speak(word);const L=lookup(word);
+  toast(`<b>${esc(word)}</b><span>${L?esc(L.tr):'<span style="opacity:.7">sözlükte yok</span>'}</span>`);
+  w.classList.add("hl");setTimeout(()=>w.classList.remove("hl"),600)}
+});
+
+/* ================= gezinme ================= */
+const TABS=[["home","🏠","Bugün"],["gram","📘","Gramer"],["prac","🎯","Alıştırma"],["words","🔤","Kelime"],["read","📖","Okuma"],["phr","💬","Kalıplar"]];
+let TAB="home";
+function nav(t,sub){TAB=t;$$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));VIEWS[t](sub);window.scrollTo(0,0)}
+function refreshBadge(){const el=$("#xpb");if(el)el.textContent=`🔥${streak()} · ${todayXP()} XP`}
+const main=()=>$("#main");
+
+/* ================= BUGÜN ================= */
+const TIPS=["Her gün 15 dakika, haftada bir 2 saatten daha etkilidir.","Kelimeyi duyduğunuzda yüksek sesle tekrar edin; ağız kasları da öğrenir.","Yeni kelimeyi bir cümle içinde öğrenin, tek başına değil.","Hata yapmaktan korkmayın; her hata bir adımdır.","Okuma metinlerini önce dinleyin, sonra okuyun, sonra sesli okuyun.","Gün içinde gördüğünüz eşyaların İngilizcesini aklınızdan söyleyin.","Tekrarı gelen kartları ertelemeyin; hafızayı güçlendiren asıl şey tekrardır.","Kalıp ifadeleri bütün olarak ezberleyin: “Could I have…?” gibi.","Yavaş okutma (🐢) ile zor kelimeleri hece hece dinleyin.","Gölge tekniği: cümleyi dinleyin ve hemen aynı ritimde tekrar edin."];
+function ringSVG(v,max){const p=Math.min(1,v/max),r=36,c=2*Math.PI*r;
+ return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="#f6c66b" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">${v}</text><text x="42" y="56" text-anchor="middle" fill="#d8eef1" font-size="10">/ ${max} XP</text></svg>`}
 function nextLesson(){return ALLG.find(g=>!(S.lessons[g.id]&&S.lessons[g.id].done))}
 
 VIEWS.home=()=>{
@@ -2268,36 +2199,6 @@ function openReading(id){
  $("#ro").onclick=()=>runQueue(shuffle(r.s.filter(s=>{const k=s[0].split(" ").length;return k>=3&&k<=11&&!/["“]/.test(s[0])})).slice(0,6).map(s=>({t:"order",en:s[0],tr:s[1]})),{title:"Cümle kurma"});
 }
 
-/* Kalıp ifadeler için çevrimdışı sahne görselleri */
-const PHRASE_SCENES={
- greet:["👋","🙂","🤝"],basic:["💬","👂","📝"],airport:["✈️","🛂","🧳"],plane:["🛫","💺","☁️"],hotel:["🏨","🛎️","🛏️"],rest:["🍽️","🍲","🥤"],cafe:["☕","🥐","🪑"],shop:["🛍️","👕","💳"],dir:["🧭","🗺️","📍"],transport:["🚌","🚆","🚕"],doctor:["🩺","🧑‍⚕️","🏥"],pharm:["💊","🧴","🩹"],emerg:["🚨","🆘","🚑"],bank:["🏦","💶","💳"],phone:["📞","📱","💬"],work:["💼","🏢","🤝"],chat:["🌤️","🙂","☕"],home:["🏠","🔑","🪴"]
-};
-function phraseVisual(en,cid){
- const t=String(en||"").toLowerCase();
- const rules=[
-  [/passport|check.in|boarding|gate|flight|baggage|luggage|suitcase/,"🧳"],
-  [/seat|window|aisle|overhead|tray|turbulence|cabin|pilot/,"💺"],
-  [/reservation|room|key card|reception|checkout|check.out|towel/,"🛎️"],
-  [/menu|order|bill|waiter|dish|meal|food|hungry|vegetarian/,"🍽️"],
-  [/coffee|tea|cappuccino|latte|café|cafe/,"☕"],
-  [/price|cost|size|cash|card|receipt|discount|shop|buy|sell/,"🛍️"],
-  [/left|right|straight|corner|turn|street|address|where is/,"🧭"],
-  [/bus|train|taxi|platform|ticket|station|stop|departure|arrive/,"🚉"],
-  [/doctor|pain|headache|fever|appointment|sick|hurt|symptom/,"🩺"],
-  [/pharmacy|medicine|tablet|prescription|dose|chemist/,"💊"],
-  [/emergency|help me|accident|police|fire|ambulance|danger/,"🚨"],
-  [/bank|withdraw|deposit|account|transfer|money|cash/,"💶"],
-  [/call|phone|speak|message|number|voicemail/,"📞"],
-  [/meeting|colleague|manager|job|work|office|interview|salary/,"💼"],
-  [/weather|rain|sunny|cold|hot|weekend|free time/,"🌤️"],
-  [/home|house|rent|neighbour|neighbor|apartment|landlord|key/,"🏠"],
-  [/hello|hi |good morning|nice to meet|name is|how are you/,"👋"],
-  [/repeat|understand|mean|spell|slowly|translate|english/,"💬"]
- ];
- for(const r of rules)if(r[0].test(t))return r[1];
- return (PHRASE_SCENES[cid]||["💬"])[0];
-}
-
 /* ================= KALIPLAR ================= */
 VIEWS.phr=sub=>{
  if(sub)return openPhr(sub);
@@ -2308,9 +2209,9 @@ VIEWS.phr=sub=>{
 function openPhr(cid){
  const c=PHRASES.find(x=>x.id===cid),it=PHR.filter(p=>p.cid===cid);
  main().innerHTML=`<button class="back" id="bk">‹ Kalıplar</button>
- <div class="card phrase-scene"><div class="phrase-scene-art"><span>${(PHRASE_SCENES[cid]||[c.icon])[0]}</span><span>${(PHRASE_SCENES[cid]||[c.icon,c.icon])[1]||c.icon}</span><span>${(PHRASE_SCENES[cid]||[c.icon,c.icon,c.icon])[2]||c.icon}</span></div><div class="phrase-scene-label">GERÇEK HAYATTA İNGİLİZCE</div><h2>${esc(c.t)}</h2><p class="small muted">Sahneyi gözünde canlandır, cümleyi dinle ve yüksek sesle tekrar et.</p>
+ <div class="card"><div style="font-size:30px">${c.icon}</div><h2>${esc(c.t)}</h2>
  <div class="grid2"><button class="btn" id="pf">🃏 Kartlar</button><button class="btn ghost" id="px">🎯 Alıştırma</button></div></div>
- <div class="card">${it.map(p=>`<div class="ex row"><span class="phrase-visual">${phraseVisual(p.en,cid)}</span><div class="grow"><div class="en">${wrap(p.en)}</div><div class="tr">${esc(p.tr)}</div></div>${slow(p.en)}${spk(p.en,"sm")}<span class="dot s${status(p.id)}"></span></div>`).join("")}</div>`;
+ <div class="card">${it.map(p=>`<div class="ex row"><span class="dot s${status(p.id)}"></span><div class="grow"><div class="en">${wrap(p.en)}</div><div class="tr">${esc(p.tr)}</div></div>${slow(p.en)}${spk(p.en,"sm")}</div>`).join("")}</div>`;
  $("#bk").onclick=()=>nav("phr");
  $("#pf").onclick=()=>runQueue(shuffle(it).map(i=>({t:"flash",it:i})),{title:c.t});
  $("#px").onclick=()=>runQueue(buildFromItems(shuffle(it).slice(0,12),["mcTr","order","listen","mcEn","speak"]).filter(q=>q.t!=="speak"||SR),{title:c.t});
