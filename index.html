@@ -192,6 +192,16 @@ body.dark .pic-stage{background:linear-gradient(145deg,#203b3d,#403522)}
 .dash-tip p{margin:8px 0 0;font-size:14px}
 @media(max-width:370px){.dash-stat-grid{gap:5px}.dash-stat small{font-size:9px}.dash-stat b{font-size:17px}.dash-learning-card{padding:11px;min-height:150px}}
 
+
+/* Offline phrase scene illustrations */
+.phrase-scene{overflow:hidden;background:linear-gradient(140deg,var(--card),var(--bg));border:1px solid var(--line)}
+.phrase-scene-art{display:flex;align-items:center;justify-content:center;gap:14px;min-height:104px;margin:-16px -16px 14px;padding:18px;background:linear-gradient(120deg,rgba(31,95,107,.13),rgba(227,163,59,.16))}
+.phrase-scene-art span{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--card);font-size:30px;box-shadow:var(--sh)}
+.phrase-scene-art span:nth-child(2){transform:translateY(-8px) scale(1.12)}
+.phrase-scene-label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--pri)}
+.phrase-scene h2{margin:4px 0}
+.phrase-visual{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--bg);font-size:23px;flex:none}
+
 </style></head>
 <body>
 <div id="app"><header class="top"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
@@ -2257,6 +2267,36 @@ function openReading(id){
  $("#ro").onclick=()=>runQueue(shuffle(r.s.filter(s=>{const k=s[0].split(" ").length;return k>=3&&k<=11&&!/["“]/.test(s[0])})).slice(0,6).map(s=>({t:"order",en:s[0],tr:s[1]})),{title:"Cümle kurma"});
 }
 
+/* Kalıp ifadeler için çevrimdışı sahne görselleri */
+const PHRASE_SCENES={
+ greet:["👋","🙂","🤝"],basic:["💬","👂","📝"],airport:["✈️","🛂","🧳"],plane:["🛫","💺","☁️"],hotel:["🏨","🛎️","🛏️"],rest:["🍽️","🍲","🥤"],cafe:["☕","🥐","🪑"],shop:["🛍️","👕","💳"],dir:["🧭","🗺️","📍"],transport:["🚌","🚆","🚕"],doctor:["🩺","🧑‍⚕️","🏥"],pharm:["💊","🧴","🩹"],emerg:["🚨","🆘","🚑"],bank:["🏦","💶","💳"],phone:["📞","📱","💬"],work:["💼","🏢","🤝"],chat:["🌤️","🙂","☕"],home:["🏠","🔑","🪴"]
+};
+function phraseVisual(en,cid){
+ const t=String(en||"").toLowerCase();
+ const rules=[
+  [/passport|check.in|boarding|gate|flight|baggage|luggage|suitcase/,"🧳"],
+  [/seat|window|aisle|overhead|tray|turbulence|cabin|pilot/,"💺"],
+  [/reservation|room|key card|reception|checkout|check.out|towel/,"🛎️"],
+  [/menu|order|bill|waiter|dish|meal|food|hungry|vegetarian/,"🍽️"],
+  [/coffee|tea|cappuccino|latte|café|cafe/,"☕"],
+  [/price|cost|size|cash|card|receipt|discount|shop|buy|sell/,"🛍️"],
+  [/left|right|straight|corner|turn|street|address|where is/,"🧭"],
+  [/bus|train|taxi|platform|ticket|station|stop|departure|arrive/,"🚉"],
+  [/doctor|pain|headache|fever|appointment|sick|hurt|symptom/,"🩺"],
+  [/pharmacy|medicine|tablet|prescription|dose|chemist/,"💊"],
+  [/emergency|help me|accident|police|fire|ambulance|danger/,"🚨"],
+  [/bank|withdraw|deposit|account|transfer|money|cash/,"💶"],
+  [/call|phone|speak|message|number|voicemail/,"📞"],
+  [/meeting|colleague|manager|job|work|office|interview|salary/,"💼"],
+  [/weather|rain|sunny|cold|hot|weekend|free time/,"🌤️"],
+  [/home|house|rent|neighbour|neighbor|apartment|landlord|key/,"🏠"],
+  [/hello|hi |good morning|nice to meet|name is|how are you/,"👋"],
+  [/repeat|understand|mean|spell|slowly|translate|english/,"💬"]
+ ];
+ for(const r of rules)if(r[0].test(t))return r[1];
+ return (PHRASE_SCENES[cid]||["💬"])[0];
+}
+
 /* ================= KALIPLAR ================= */
 VIEWS.phr=sub=>{
  if(sub)return openPhr(sub);
@@ -2267,9 +2307,9 @@ VIEWS.phr=sub=>{
 function openPhr(cid){
  const c=PHRASES.find(x=>x.id===cid),it=PHR.filter(p=>p.cid===cid);
  main().innerHTML=`<button class="back" id="bk">‹ Kalıplar</button>
- <div class="card"><div style="font-size:30px">${c.icon}</div><h2>${esc(c.t)}</h2>
+ <div class="card phrase-scene"><div class="phrase-scene-art"><span>${(PHRASE_SCENES[cid]||[c.icon])[0]}</span><span>${(PHRASE_SCENES[cid]||[c.icon,c.icon])[1]||c.icon}</span><span>${(PHRASE_SCENES[cid]||[c.icon,c.icon,c.icon])[2]||c.icon}</span></div><div class="phrase-scene-label">GERÇEK HAYATTA İNGİLİZCE</div><h2>${esc(c.t)}</h2><p class="small muted">Sahneyi gözünde canlandır, cümleyi dinle ve yüksek sesle tekrar et.</p>
  <div class="grid2"><button class="btn" id="pf">🃏 Kartlar</button><button class="btn ghost" id="px">🎯 Alıştırma</button></div></div>
- <div class="card">${it.map(p=>`<div class="ex row"><span class="dot s${status(p.id)}"></span><div class="grow"><div class="en">${wrap(p.en)}</div><div class="tr">${esc(p.tr)}</div></div>${slow(p.en)}${spk(p.en,"sm")}</div>`).join("")}</div>`;
+ <div class="card">${it.map(p=>`<div class="ex row"><span class="phrase-visual">${phraseVisual(p.en,cid)}</span><div class="grow"><div class="en">${wrap(p.en)}</div><div class="tr">${esc(p.tr)}</div></div>${slow(p.en)}${spk(p.en,"sm")}<span class="dot s${status(p.id)}"></span></div>`).join("")}</div>`;
  $("#bk").onclick=()=>nav("phr");
  $("#pf").onclick=()=>runQueue(shuffle(it).map(i=>({t:"flash",it:i})),{title:c.t});
  $("#px").onclick=()=>runQueue(buildFromItems(shuffle(it).slice(0,12),["mcTr","order","listen","mcEn","speak"]).filter(q=>q.t!=="speak"||SR),{title:c.t});
