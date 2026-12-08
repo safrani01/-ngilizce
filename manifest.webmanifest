@@ -9,7 +9,13 @@
  "orientation": "portrait",
  "background_color": "#f6f3ec",
  "theme_color": "#1f5f6b",
- "icons": [\n  {\n   "src": "logo.svg",\n   "sizes": "any",\n   "type": "image/svg+xml",\n   "purpose": "any"\n  },
+ "icons": [
+  {
+   "src": "logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
   {
    "src": "icon-192.png",
    "sizes": "192x192",
