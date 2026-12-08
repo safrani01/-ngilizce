@@ -2504,7 +2504,7 @@ function init(){
   langMenu.onclick=e=>{const b=e.target.closest("button[data-lang]");if(!b)return;S.settings.language=b.dataset.lang;save();renderLangMenu();langMenu.classList.remove("open");langToggle.setAttribute("aria-expanded","false");translateUI();nav(TAB);};
   document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap")){langMenu.classList.remove("open");langToggle.setAttribute("aria-expanded","false");}});
   $("#rclose").onclick=()=>{if(!RQ||RQ.i>=RQ.q.length||Date.now()-cT<3000){closeRunner();return}cT=Date.now();toast("Çıkmak için ✕ düğmesine tekrar dokun",3000)};
- refreshBadge();startUITranslation();nav("home");
+ refreshBadge();translateUI();nav("home");
 }
 init();
 
