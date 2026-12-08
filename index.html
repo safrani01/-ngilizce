@@ -20,6 +20,13 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;ali
 header.top h1{font-size:19px;margin:0;flex:1;letter-spacing:.2px}
 header.top h1 span{color:var(--acc)}
 .iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--card);box-shadow:var(--sh)}
+.lang-wrap{position:relative;flex:none}
+.lang-menu{position:absolute;right:0;top:48px;min-width:174px;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 28px rgba(20,35,45,.18);z-index:20;display:none}
+.lang-menu.open{display:grid;gap:3px}
+.lang-menu button{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 11px;border-radius:10px;font-size:14px;white-space:nowrap}
+.lang-menu button:active,.lang-menu button.selected{background:var(--line);font-weight:700}
+.lang-menu button .check{margin-left:auto;color:var(--pri);font-weight:700}
+@media(max-width:370px){header.top{gap:7px}.brand-logo{width:38px;height:38px}header.top h1{font-size:17px}.iconbtn{width:38px;height:38px}}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs .in{display:flex;max-width:680px;width:100%}
 nav.tabs button{flex:1;padding:8px 0 7px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -147,7 +154,7 @@ body.dark .pic-stage{background:linear-gradient(145deg,#203b3d,#403522)}
 @media(max-width:390px){.word-visual{width:42px;height:42px;font-size:24px}.flash .fc{min-height:245px}}
 </style></head>
 <body>
-<div id="app"><header class="top"><img class="brand-logo" src="english-academy-icon.webp?v=20261209" alt="English Academy"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
+<div id="app"><header class="top"><img class="brand-logo" src="english-academy-icon.webp?v=20261209" alt="English Academy"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><div class="lang-wrap"><button class="iconbtn" id="langToggle" aria-label="Dil seçimi" aria-haspopup="true" aria-expanded="false" title="Dil seçimi">🌐</button><div class="lang-menu" id="langMenu" role="menu" aria-label="Dil seçenekleri"></div></div><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
 <nav class="tabs"><div class="in"></div></nav>
 <div id="runner"><div class="rtop"><button class="iconbtn" id="rclose">✕</button><div class="prog"><i id="rprog"></i></div></div><div class="rbody" id="rbody"></div><div class="rfoot" id="rfoot"></div></div>
 <div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
@@ -2354,7 +2361,14 @@ function init(){
  document.body.classList.toggle("dark",!!S.settings.dark);
  $("nav.tabs .in").innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
  $$("nav.tabs button").forEach(b=>b.onclick=()=>{PLAYING=false;speechSynthesis&&speechSynthesis.cancel();nav(b.dataset.t)});
- $("#gear").onclick=openSettings;$("#rclose").onclick=()=>{if(!RQ||RQ.i>=RQ.q.length||Date.now()-cT<3000){closeRunner();return}cT=Date.now();toast("Çıkmak için ✕ düğmesine tekrar dokun",3000)};
+ $("#gear").onclick=openSettings;
+  const langToggle=$("#langToggle"),langMenu=$("#langMenu");
+  const renderLangMenu=()=>{langMenu.innerHTML=UI_LANGS.map(l=>`<button type="button" role="menuitem" data-lang="${l.id}" class="${S.settings.language===l.id?"selected":""}"><span>${l.name}</span>${S.settings.language===l.id?'<span class="check">✓</span>':""}</button>`).join("");};
+  renderLangMenu();
+  langToggle.onclick=e=>{e.stopPropagation();const open=langMenu.classList.toggle("open");langToggle.setAttribute("aria-expanded",String(open));};
+  langMenu.onclick=e=>{const b=e.target.closest("button[data-lang]");if(!b)return;S.settings.language=b.dataset.lang;save();renderLangMenu();langMenu.classList.remove("open");langToggle.setAttribute("aria-expanded","false");translateUI();nav(TAB);};
+  document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap")){langMenu.classList.remove("open");langToggle.setAttribute("aria-expanded","false");}});
+  $("#rclose").onclick=()=>{if(!RQ||RQ.i>=RQ.q.length||Date.now()-cT<3000){closeRunner();return}cT=Date.now();toast("Çıkmak için ✕ düğmesine tekrar dokun",3000)};
  refreshBadge();startUITranslation();nav("home");
 }
 init();
