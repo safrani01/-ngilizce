@@ -85,6 +85,20 @@ body.dark .lvl.A1,body.dark .lvl.A2,body.dark .lvl.B1{background:#2a363d}
 .tile{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
 .tile b{font-size:15px}.tile .e{font-size:26px}
 .tile small{color:var(--mut);font-size:12px;line-height:1.3}
+.lesson-visual{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;min-height:148px;margin:12px 0 16px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#eaf3ff 0%,#f6efff 52%,#fff5e8 100%);color:#18243b}
+.lesson-visual:before,.lesson-visual:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.lesson-visual:before{width:150px;height:150px;right:-55px;top:-75px;background:#b8d7ff66}
+.lesson-visual:after{width:110px;height:110px;left:-48px;bottom:-65px;background:#d9c4ff66}
+.lesson-visual .lv-scene{position:relative;z-index:1;display:grid;place-items:center;gap:5px;min-width:0;text-align:center}
+.lesson-visual .lv-icon{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;background:#ffffffc9;box-shadow:0 8px 22px #31466b18;font-size:38px}
+.lesson-visual .lv-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52617a}
+.lesson-visual .lv-arrow{position:relative;z-index:1;font-size:25px;font-weight:800;color:#6b72a6}
+.lesson-visual .lv-example{grid-column:1/-1;position:relative;z-index:1;padding:9px 12px;border-radius:12px;background:#ffffffc9;text-align:center;font-size:14px;font-weight:700;color:#25334d}
+.lesson-visual .lv-example small{display:block;margin-top:3px;font-size:11px;font-weight:500;color:#65728a}
+@media(max-width:390px){.lesson-visual{min-height:130px;padding:12px}.lesson-visual .lv-icon{width:62px;height:62px;font-size:31px}.lesson-visual .lv-label{font-size:10px}}
+body.dark .lesson-visual{background:linear-gradient(135deg,#202f46,#342b49 55%,#44372c);color:#f2f5ff;border-color:#46516a}
+body.dark .lesson-visual .lv-icon,body.dark .lesson-visual .lv-example{background:#ffffff12;color:#f2f5ff}
+body.dark .lesson-visual .lv-label,body.dark .lesson-visual .lv-example small{color:#c3cbe0}
 .lesson-body table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
 .lesson-body td,.lesson-body th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .lesson-body th{background:var(--bg)}
@@ -2218,10 +2232,61 @@ VIEWS.gram=sub=>{
   h+="</div>"});
  main().innerHTML=h;$$("[data-l]").forEach(e=>e.onclick=()=>openLesson(e.dataset.l));
 };
+const LESSON_VISUALS={
+"a1-be":["👩‍🏫","👤","👥","IDENTITY","BE"],
+"a1-pron":["🙋","👤","🎒","PEOPLE","PRONOUNS"],
+"a1-art":["🍎","1️⃣","🍎🍎","ONE / MANY","ARTICLES"],
+"a1-this":["📍","☝️","🏠","NEAR / FAR","POINTING"],
+"a1-have":["🎒","🧑","🔑","POSSESSION","HAVE"],
+"a1-there":["🏡","🪑","🪴","PLACE","THERE IS"],
+"a1-ps":["⏰","☀️","🔁","ROUTINE","PRESENT"],
+"a1-psneg":["❓","🚫","💬","ASK / NEGATE","DO / DOES"],
+"a1-freq":["📅","🔁","🌙","HOW OFTEN?","FREQUENCY"],
+"a1-can":["🏊","💪","🙋","ABILITY","CAN"],
+"a1-prep":["📦","⬆️","📍","POSITION","PREPOSITIONS"],
+"a1-imp":["🚪","👉","🧹","INSTRUCTIONS","IMPERATIVES"],
+"a1-pc":["🏃","⏳","📸","HAPPENING NOW","-ING"],
+"a1-q":["❓","🗺️","📅","ASKING","QUESTION WORDS"],
+"a2-wasw":["🕰️","👤","📆","PAST STATE","WAS / WERE"],
+"a2-past":["📖","⬅️","🏁","FINISHED ACTION","PAST SIMPLE"],
+"a2-going":["🗓️","➡️","🎯","PLAN","GOING TO"],
+"a2-will":["🔮","⚡","🤝","FUTURE","WILL"],
+"a2-comp":["🐢","🐇","🏆","COMPARE","COMPARATIVES"],
+"a2-count":["🍎","💧","🔢","QUANTITY","COUNTING"],
+"a2-must":["⚖️","✅","💡","OBLIGATION","MODALS"],
+"a2-pp":["⏳","📍","✨","LIFE EXPERIENCE","PRESENT PERFECT"],
+"a2-obj":["🏃","💨","🎯","HOW?","ADVERBS"],
+"a2-would":["☕","❤️","💭","PREFERENCES","WOULD LIKE"],
+"a2-pastcont":["🌧️","🕰️","🏃","IN PROGRESS","PAST CONTINUOUS"],
+"b1-ppps":["📆","⚡","⏱️","WHEN?","TWO PASTS"],
+"b1-ppc":["🏃","⏳","📈","DURATION","PERFECT CONTINUOUS"],
+"b1-cond1":["🌦️","➡️","☂️","REAL POSSIBILITY","IF + WILL"],
+"b1-cond2":["💭","🌴","✈️","IMAGINATION","IF + WOULD"],
+"b1-passive":["🏗️","📦","🛠️","ACTION FOCUS","PASSIVE"],
+"b1-usedto":["🧒","📷","🕰️","PAST HABIT","USED TO"],
+"b1-rel":["👩","🔗","📘","ADD DETAILS","RELATIVES"],
+"b1-reported":["🗣️","💬","📝","REPEAT A MESSAGE","REPORTED SPEECH"],
+"b1-gerund":["🚴","✍️","🎯","VERB FORMS","-ING / TO"],
+"b1-modals":["🌫️","🔍","💡","GUESSING","MODALS"],
+"b1-link":["🧩","🔗","📚","CONNECT IDEAS","LINKERS"],
+"b1-phrasal":["🚶","⬆️","🔎","VERB + PARTICLE","PHRASAL VERBS"],
+"b1-tenses":["🕰️","📅","🔁","TIME LINE","TENSE REVIEW"]
+};
+function lessonVisual(g){
+ const v=LESSON_VISUALS[g.id]||["📘","💬","✨","LEARN","GRAMMAR"];
+ const example=g.ex&&g.ex[0]?g.ex[0][0]:"Learn by example";
+ return `<div class="lesson-visual" role="img" aria-label="${esc(g.t)} visual explanation">
+  <div class="lv-scene"><span class="lv-icon">${v[0]}</span><span class="lv-label">${v[3]}</span></div>
+  <div class="lv-arrow">→</div>
+  <div class="lv-scene"><span class="lv-icon">${v[1]}</span><span class="lv-label">${v[4]}</span></div>
+  <div class="lv-example">${esc(example)}<small>${v[2]} &nbsp; • &nbsp; VISUAL MEMORY</small></div>
+ </div>`;
+}
 function openLesson(id){
  const g=ALLG.find(x=>x.id===id);
+ if(!g){toast("Ders bulunamadı.");nav("gram");return}
  main().innerHTML=`<button class="back" id="bk">‹ Dersler</button>
- <div class="card"><span class="lvl ${g.lvl}">${g.lvl}</span><h2 style="margin-top:6px">${esc(g.t)}</h2><div class="lesson-body">${g.body}</div></div>
+ <div class="card"><span class="lvl ${g.lvl}">${g.lvl}</span><h2 style="margin-top:6px">${esc(g.t)}</h2>${lessonVisual(g)}<div class="lesson-body">${g.body}</div></div>
  <h2 class="sec">Örnek cümleler</h2><div class="card">${g.ex.map(e=>`<div class="ex row"><div class="grow"><div class="en">${wrap(e[0])}</div><div class="tr">${esc(e[1])}</div></div>${spk(e[0],"sm")}</div>`).join("")}</div>
  <button class="btn big" id="lq">✏️ Alıştırmaları çöz (${g.q.length} soru)</button>
  <button class="btn big ghost" style="margin-top:10px" id="lo">🧩 Örneklerle cümle kur</button>`;
