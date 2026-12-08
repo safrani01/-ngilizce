@@ -1877,7 +1877,7 @@ document.addEventListener("click",e=>{
 /* ================= gezinme ================= */
 const TABS=[["home","🏠","Bugün"],["gram","📘","Gramer"],["prac","🎯","Alıştırma"],["words","🔤","Kelime"],["read","📖","Okuma"],["phr","💬","Kalıplar"]];
 let TAB="home";
-function nav(t,sub){TAB=t;$$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));VIEWS[t](sub);window.scrollTo(0,0)}
+function nav(t,sub){TAB=t;$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));VIEWS[t](sub);translateUI();window.scrollTo(0,0)}
 function refreshBadge(){const el=$("#xpb");if(el)el.textContent=`🔥${streak()} · ${todayXP()} XP`}
 const main=()=>$("#main");
 
