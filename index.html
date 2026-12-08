@@ -1934,7 +1934,7 @@ function bindTranslator(){
  const id=x=>document.getElementById(x),from=id("trFrom"),to=id("trTo"),input=id("trInput"),output=id("trOutput"),status=id("trStatus");
  if(!from||!to)return;
  from.innerHTML='<option value="auto">Otomatik algıla</option>'+TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+translateLanguageLabel(x)+'</option>').join("");
- to.innerHTML=TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");to.value="en";
+ to.innerHTML=TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+translateLanguageLabel(x)+'</option>').join("");to.value="en";
  const msg=t=>status.textContent=t;
  const translate=async()=>{const text=input.value.trim();if(!text){msg("Önce metin yaz veya sesle gir.");return}if(translatorBusy)return;translatorBusy=true;id("trGo").disabled=true;msg("Çeviri hazırlanıyor…");try{
   
