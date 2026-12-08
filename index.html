@@ -134,6 +134,16 @@ body.dark .sent.now{background:#3a321a}
 .center{text-align:center}
 .endstar{font-size:64px;text-align:center;margin-top:30px}
 .hint{color:var(--pri);font-size:14px;font-weight:600;padding:8px 0}
+
+/* Görsel kelime öğrenimi */
+.word-visual{width:48px;height:48px;flex:none;border-radius:14px;background:linear-gradient(145deg,#e7f3f1,#fff2d8);display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 1px rgba(31,95,107,.08)}
+body.dark .word-visual{background:linear-gradient(145deg,#203b3d,#403522)}
+.flash .word-visual{width:104px;height:104px;border-radius:26px;font-size:58px;margin-bottom:4px}
+.pic-stage{display:grid;place-items:center;min-height:190px;background:linear-gradient(145deg,#e8f4f1,#fff1d7);border-radius:22px;margin:12px 0 18px}
+.pic-stage .word-visual{width:140px;height:140px;border-radius:30px;font-size:86px;background:transparent;box-shadow:none}
+body.dark .pic-stage{background:linear-gradient(145deg,#203b3d,#403522)}
+.pic-choice{display:flex;align-items:center;gap:12px}.pic-choice .word-visual{width:38px;height:38px;font-size:22px;border-radius:10px}
+@media(max-width:390px){.word-visual{width:42px;height:42px;font-size:24px}.flash .fc{min-height:245px}}
 </style></head>
 <body>
 <div id="app"><header class="top"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
@@ -1887,6 +1897,25 @@ function buildDaily(){
  return q.concat(shuffle(mix));
 }
 
+
+/* Kelime görselleri: çevrimdışı çalışan, hafif çizim/emoji desteği */
+function wordVisual(value,cat=""){
+ const k=String(value||"").toLowerCase().trim();
+ const exact={hello:"👋",goodbye:"👋",please:"🙏", "thank you":"💛",sorry:"🙇",friend:"🧑‍🤝‍🧑",people:"👥",man:"👨",woman:"👩",child:"🧒",children:"👧👦",boy:"👦",girl:"👧",baby:"👶",family:"👨‍👩‍👧‍👦",mother:"👩",father:"👨",parents:"👨‍👩‍👦",brother:"👦",sister:"👧",son:"👦",daughter:"👧",husband:"🤵",wife:"👰",grandmother:"👵",grandfather:"👴",uncle:"🧔",aunt:"👩",cousin:"🧑",red:"🟥",blue:"🟦",green:"🟩",yellow:"🟨",black:"⬛",white:"⬜",brown:"🟫",orange:"🟠",grey:"🩶",pink:"🩷",house:"🏠",home:"🏡",room:"🚪",kitchen:"🍳",bathroom:"🛁",bedroom:"🛏️",door:"🚪",window:"🪟",table:"🪑",chair:"🪑",bed:"🛏️",key:"🔑",garden:"🌳",wall:"🧱",food:"🍽️",water:"💧",bread:"🍞",milk:"🥛",tea:"🍵",coffee:"☕",egg:"🥚",cheese:"🧀",meat:"🥩",chicken:"🍗",fish:"🐟",rice:"🍚",fruit:"🍇",apple:"🍎",vegetable:"🥦",potato:"🥔",tomato:"🍅",sugar:"🍬",salt:"🧂",soup:"🥣",breakfast:"🥐",lunch:"🥪",dinner:"🍽️",juice:"🧃",head:"🧑",eye:"👁️",ear:"👂",nose:"👃",mouth:"👄",hand:"✋",arm:"💪",leg:"🦵",foot:"🦶",hair:"💇",face:"🙂",school:"🏫",city:"🏙️",country:"🌍",street:"🛣️",shop:"🏪",market:"🛒",hospital:"🏥",bank:"🏦",station:"🚉",airport:"🛫",hotel:"🏨",restaurant:"🍴",park:"🏞️",mosque:"🕌",office:"🏢",library:"📚",village:"🏡",book:"📘",pen:"🖊️",bag:"🎒",phone:"📱",car:"🚗",bus:"🚌",train:"🚆",bike:"🚲",money:"💶",ticket:"🎟️",clock:"🕒",watch:"⌚",computer:"💻",picture:"🖼️",sun:"☀️",rain:"🌧️",snow:"❄️",wind:"💨",cloud:"☁️",beach:"🏖️",mountain:"⛰️",river:"🏞️",lake:"🛶",forest:"🌲",island:"🏝️",plane:"✈️",passport:"🛂",luggage:"🧳",suitcase:"🧳",doctor:"🧑‍⚕️",nurse:"👩‍⚕️",teacher:"🧑‍🏫",student:"🧑‍🎓",driver:"🧑‍✈️",police:"👮",job:"💼",work:"💼",love:"❤️",happy:"😄",sad:"😢",angry:"😠",tired:"🥱",hungry:"🤤",thirsty:"🥤",hot:"🥵",cold:"🥶",big:"🐘",small:"🐭",fast:"⚡",slow:"🐢",beautiful:"🌸",good:"👍",bad:"👎",sleep:"😴",eat:"🍴",drink:"🥤",read:"📖",write:"✍️",speak:"🗣️",listen:"👂",run:"🏃",walk:"🚶",swim:"🏊",play:"⚽",buy:"🛍️",travel:"🧭",weather:"🌤️",time:"⏰",day:"🌞",night:"🌙",morning:"🌅",evening:"🌆",week:"📅",year:"🗓️"};
+ if(exact[k])return exact[k];
+ const c=String(cat).toLowerCase();
+ if(/aile|people|insan|family/.test(c))return "🧑‍🤝‍🧑";
+ if(/yiyecek|food|meyve|sebze/.test(c))return "🍽️";
+ if(/ev|eşya|house/.test(c))return "🏠";
+ if(/yer|şehir|seyahat|travel/.test(c))return "🗺️";
+ if(/vücut|sağlık|health/.test(c))return "🩺";
+ if(/zaman|time/.test(c))return "⏰";
+ if(/fiil|verb/.test(c))return "🏃";
+ if(/renk|color/.test(c))return "🎨";
+ return "💡";
+}
+function visualForItem(it){return it&&it.kind==="w"?wordVisual(it.en,it.cat):it&&it.kind==="p"?"💬":it&&it.kind==="v"?"🔁":"✨"}
+
 /* ================= SORU MOTORU ================= */
 let RQ=null,cT=0;
 const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”()]/g,"").replace(/\s+/g," ").trim();
@@ -1941,6 +1970,14 @@ RENDER.learn=(Q,B)=>{
  speak(it.en);grade(it.id,false);S.cards[it.id].b=0;S.cards[it.id].w=0;save();
  setFoot(`<button class="btn big" id="lk">Öğrendim, devam</button>`);$("#lk").onclick=()=>{RQ.xp+=1;next()};
 };
+
+RENDER.pic=(Q,B)=>{
+ const it=Q.it;
+ B.innerHTML=`<div class="qlabel">Resimden kelimeyi bul</div><div class="pic-stage"><div class="word-visual">${wordVisual(it.en,it.cat)}</div></div><div class="qprompt center">Bu görselin İngilizcesi hangisi?</div><div class="opts">${Q.opts.map((o,i)=>`<button class="opt pic-choice" data-i="${i}"><span class="word-visual">${wordVisual(o.en,o.cat)}</span><b>${esc(o.en)}</b></button>`).join("")}</div>`;
+ setFoot("");
+ $(".opt",B).forEach(b=>b.onclick=()=>{if(RQ.answered)return;const i=+b.dataset.i,ok=i===Q.ans;b.classList.add(ok?"ok":"bad");$(".opt",B)[Q.ans].classList.add("ok");feedback(ok,`${esc(it.en)} ${spk(it.en,"sm")} — ${esc(it.tr)}`,it.en)});
+};
+
 RENDER.mc=(Q,B)=>{
  const en=Q.dir==="en";
  B.innerHTML=`<div class="qlabel">${Q.label}</div><div class="row"><div class="qprompt ${en?"en":""} grow">${esc(Q.prompt)}</div>${en?spk(Q.prompt):""}</div>
@@ -2028,7 +2065,7 @@ RENDER.flash=(Q,B)=>{const it=Q.it;let flipped=false;
  const ex=it.kind==="w"?exampleFor(it.en):null;
  const front=it.kind==="v"?`${esc(it.v1)}`:esc(it.en);
  const back=it.kind==="v"?`<div class="ft">${esc(it.tr)}</div><div style="font-size:20px">${esc(it.v1)} – ${esc(it.v2)} – ${esc(it.v3)}</div>`:`<div class="ft">${esc(it.tr)}</div>${ex?`<div style="margin-top:8px">${wrap(ex.en)}</div><div class="muted small">${esc(ex.tr)}</div>`:""}`;
- B.innerHTML=`<div class="qlabel">Öğrenme kartı · kendini dene</div><div class="flash"><div class="fc" id="fc"><div class="fw" style="${it.kind==="p"?"font-size:24px":""}">${front}</div><div class="row">${spk(it.kind==="v"?`${it.v1}, ${it.v2.replace(" / "," or ")}, ${it.v3.replace(" / "," or ")}`:it.en)}${slow(it.en)}</div><div id="bk" style="display:none">${back}</div><div class="muted small" id="tp">Anlamını düşün, sonra karta dokun</div></div></div>`;
+ B.innerHTML=`<div class="qlabel">Öğrenme kartı · kendini dene</div><div class="flash"><div class="fc" id="fc">${it.kind==="w"?`<div class="word-visual">${wordVisual(it.en,it.cat)}</div>`:""}<div class="fw" style="${it.kind==="p"?"font-size:24px":""}">${front}</div><div class="row">${spk(it.kind==="v"?`${it.v1}, ${it.v2.replace(" / "," or ")}, ${it.v3.replace(" / "," or ")}`:it.en)}${slow(it.en)}</div><div id="bk" style="display:none">${back}</div><div class="muted small" id="tp">Anlamını düşün, sonra karta dokun</div></div></div>`;
  speak(it.en);
  const flip=()=>{if(flipped)return;flipped=true;$("#bk").style.display="block";$("#tp").style.display="none";
   setFoot(`<div class="grid2"><button class="btn big" style="background:var(--bad)" id="fn">✗ Bilemedim</button><button class="btn big" style="background:var(--ok)" id="fy">✓ Bildim</button></div>`);
@@ -2074,7 +2111,7 @@ function srcItems(){
   default:return WORDS.filter(w=>w.lvl===SRC);
  }
 }
-const MODES=[["flash","🃏","Öğrenme kartları","Kartı çevir, bildin mi bilemedin mi işaretle"],["type","⌨️","Yazma","Türkçesini gör, İngilizcesini yaz"],["listen","🎧","Dinle ve yaz","Dikte: duyduğunu yaz"],["mc","✅","Çoktan seçmeli","İki yönlü anlam testi"],["order","🧩","Cümle kurma","Karışık kelimelerden cümle"],["speak","🎤","Telaffuz","Söyle, uygulama puanlasın"],["verb","🔁","Fiil çekimi","go – went – gone"],["gram","📘","Gramer testi","Bitirdiğin derslerden karışık"]];
+const MODES=[["flash","🃏","Öğrenme kartları","Kartı çevir, bildin mi bilemedin mi işaretle"],["pic","🖼️","Resimden kelime","Görsele bak, İngilizce kelimeyi seç"],["type","⌨️","Yazma","Türkçesini gör, İngilizcesini yaz"],["listen","🎧","Dinle ve yaz","Dikte: duyduğunu yaz"],["mc","✅","Çoktan seçmeli","İki yönlü anlam testi"],["order","🧩","Cümle kurma","Karışık kelimelerden cümle"],["speak","🎤","Telaffuz","Söyle, uygulama puanlasın"],["verb","🔁","Fiil çekimi","go – went – gone"],["gram","📘","Gramer testi","Bitirdiğin derslerden karışık"]];
 VIEWS.prac=()=>{
  const n=srcItems().length;
  main().innerHTML=`<div class="card"><b>Kelime kaynağı</b><select class="search" id="src" style="margin-top:8px">${SOURCES.map(s=>`<option value="${s[0]}" ${s[0]===SRC?"selected":""}>${s[1]}</option>`).join("")}</select><div class="small muted" style="margin-top:6px">${n} öğe · her turda en fazla 12 soru</div></div>
@@ -2085,6 +2122,13 @@ VIEWS.prac=()=>{
 };
 function startMode(m){
  let items=srcItems();
+ if(m==="pic"){
+  if(SRC==="phr")items=PHR;
+  const pool=shuffle(items.filter(i=>i.kind==="w"&&i.en));
+  if(!pool.length){toast("Resimle çalışma için kelime kaynağı seç.");return}
+  const qs=pool.slice(0,12).map(it=>{const choices=shuffle([it,...distract(it,"en").map(en=>WORDS.find(w=>w.en===en)).filter(Boolean)]).slice(0,4);if(!choices.some(x=>x.id===it.id))choices[0]=it;const opts=shuffle(choices);return{t:"pic",it,opts,ans:opts.findIndex(x=>x.id===it.id)}});
+  return runQueue(qs,{title:"Resimden kelime"});
+ }
  if(m==="order")return runQueue(SRC==="phr"?shuffle(PHR.filter(p=>p.en.split(" ").length>=3)).slice(0,10).map(p=>({t:"order",en:p.en,tr:p.tr})):orderQs(10),{title:"Cümle kurma"});
  if(m==="speak")return runQueue(SRC==="phr"?shuffle(PHR).slice(0,8).map(p=>({t:"speak",en:p.en,tr:p.tr})):speakQs(8),{title:"Telaffuz"});
  if(m==="gram")return runQueue(gramQs(12,ALLG.filter(g=>S.lessons[g.id])),{title:"Gramer testi"});
@@ -2121,7 +2165,7 @@ function drawWords(){
  if(WV.tab==="v"){const vs=VERBS.filter(v=>!q||(v.v1+v.v2+v.v3+v.tr).toLowerCase().includes(q));
   el.innerHTML=`<table class="vtable"><tr class="small muted"><td>V1</td><td>V2</td><td>V3</td><td>Türkçe</td></tr>${vs.map(v=>`<tr><td class="v w">${esc(v.v1)}</td><td class="v">${v.v2.split(" / ").map(f=>`<span class="w">${esc(f)}</span>`).join(" / ")}</td><td class="v">${v.v3.split(" / ").map(f=>`<span class="w">${esc(f)}</span>`).join(" / ")}</td><td class="small">${esc(v.tr)}</td></tr>`).join("")}</table>`;return}
  const ws=filteredWords();
- el.innerHTML=ws.length?ws.slice(0,400).map(w=>`<div class="item"><span class="dot s${status(w.id)}"></span><div class="grow" data-wsay="${esc(w.en)}" style="cursor:pointer"><b>${esc(w.en)}</b> <span class="muted">— ${esc(w.tr)}</span><div class="small muted">${w.lvl} · ${esc(w.cat)}</div></div>${spk(w.en,"sm")}</div>`).join("")+(ws.length>400?`<p class="small muted">İlk 400 sonuç gösteriliyor.</p>`:""):`<p class="muted">Sonuç bulunamadı.</p>`;
+ el.innerHTML=ws.length?ws.slice(0,400).map(w=>`<div class="item"><span class="word-visual">${wordVisual(w.en,w.cat)}</span><span class="dot s${status(w.id)}"></span><div class="grow" data-wsay="${esc(w.en)}" style="cursor:pointer"><b>${esc(w.en)}</b> <span class="muted">— ${esc(w.tr)}</span><div class="small muted">${w.lvl} · ${esc(w.cat)}</div></div>${spk(w.en,"sm")}</div>`).join("")+(ws.length>400?`<p class="small muted">İlk 400 sonuç gösteriliyor.</p>`:""):`<p class="muted">Sonuç bulunamadı.</p>`;
  $$("[data-wsay]",el).forEach(d=>d.onclick=()=>{speak(d.dataset.wsay);const ex=exampleFor(d.dataset.wsay);if(ex)toast(`<span>${esc(ex.en)}<br><span style="opacity:.75">${esc(ex.tr)}</span></span>`,4500)});
 }
 
