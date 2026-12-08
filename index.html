@@ -95,6 +95,10 @@ body.dark .lvl.A1,body.dark .lvl.A2,body.dark .lvl.B1{background:#2a363d}
 .lesson-visual .lv-arrow{position:relative;z-index:1;font-size:25px;font-weight:800;color:#6b72a6}
 .lesson-visual .lv-example{grid-column:1/-1;position:relative;z-index:1;padding:9px 12px;border-radius:12px;background:#ffffffc9;text-align:center;font-size:14px;font-weight:700;color:#25334d}
 .lesson-visual .lv-example small{display:block;margin-top:3px;font-size:11px;font-weight:500;color:#65728a}
+.lesson-visual .lv-formula{grid-column:1/-1;position:relative;z-index:1;padding:10px 12px;border:1px dashed #7b8ab566;border-radius:12px;background:#ffffff75;text-align:center;font:700 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.015em;color:#35415b;overflow-wrap:anywhere}
+.lesson-visual .lv-formula small{display:block;margin-bottom:3px;font:700 9px/1.3 -apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;color:#65728a}
+body.dark .lesson-visual .lv-formula{background:#ffffff0d;color:#eef2ff;border-color:#aab8d255}
+body.dark .lesson-visual .lv-formula small{color:#c3cbe0}
 @media(max-width:390px){.lesson-visual{min-height:130px;padding:12px}.lesson-visual .lv-icon{width:62px;height:62px;font-size:31px}.lesson-visual .lv-label{font-size:10px}}
 body.dark .lesson-visual{background:linear-gradient(135deg,#202f46,#342b49 55%,#44372c);color:#f2f5ff;border-color:#46516a}
 body.dark .lesson-visual .lv-icon,body.dark .lesson-visual .lv-example{background:#ffffff12;color:#f2f5ff}
@@ -2272,14 +2276,19 @@ const LESSON_VISUALS={
 "b1-phrasal":["🚶","⬆️","🔎","VERB + PARTICLE","PHRASAL VERBS"],
 "b1-tenses":["🕰️","📅","🔁","TIME LINE","TENSE REVIEW"]
 };
+const LESSON_FORMULAS={
+"a1-be":"SUBJECT + AM / IS / ARE + COMPLEMENT","a1-pron":"SUBJECT → OBJECT → POSSESSIVE","a1-art":"A / AN + SINGULAR NOUN · THE = KNOWN","a1-this":"THIS / THESE = NEAR · THAT / THOSE = FAR","a1-have":"HAVE: I / YOU / WE / THEY · HAS: HE / SHE / IT","a1-there":"THERE IS + SINGULAR · THERE ARE + PLURAL","a1-ps":"SUBJECT + VERB(S) + OBJECT / TIME","a1-psneg":"DO / DOES + NOT + BASE VERB","a1-freq":"ALWAYS → USUALLY → OFTEN → SOMETIMES → NEVER","a1-can":"CAN / CAN'T + BASE VERB","a1-prep":"IN = INSIDE · ON = SURFACE · AT = POINT","a1-imp":"BASE VERB + OBJECT","a1-pc":"AM / IS / ARE + VERB-ING","a1-q":"QUESTION WORD + DO / DOES + SUBJECT + VERB?","a2-wasw":"WAS: I / HE / SHE / IT · WERE: YOU / WE / THEY","a2-past":"SUBJECT + PAST VERB (V2)","a2-going":"AM / IS / ARE + GOING TO + VERB","a2-will":"WILL + BASE VERB","a2-comp":"ADJ-ER THAN · MORE + ADJECTIVE + THAN","a2-count":"SOME / ANY · MUCH (UNCOUNTABLE) / MANY (COUNTABLE)","a2-must":"MUST / HAVE TO / SHOULD + BASE VERB","a2-pp":"HAVE / HAS + PAST PARTICIPLE (V3)","a2-obj":"VERB + ADVERB (-LY)","a2-would":"WOULD LIKE + NOUN / TO + VERB","a2-pastcont":"WAS / WERE + VERB-ING","b1-ppps":"PAST SIMPLE = FINISHED · PRESENT PERFECT = EXPERIENCE / RESULT","b1-ppc":"HAVE / HAS BEEN + VERB-ING","b1-cond1":"IF + PRESENT SIMPLE, WILL + BASE VERB","b1-cond2":"IF + PAST SIMPLE, WOULD + BASE VERB","b1-passive":"BE + PAST PARTICIPLE (V3)","b1-usedto":"USED TO + BASE VERB","b1-rel":"NOUN + WHO / WHICH / THAT + CLAUSE","b1-reported":"SAID / TOLD + (THAT) + REPORTED CLAUSE","b1-gerund":"VERB + -ING / TO + BASE VERB","b1-modals":"MAY / MIGHT / MUST + BASE VERB","b1-link":"IDEA + HOWEVER / THEREFORE / ALTHOUGH + IDEA","b1-phrasal":"VERB + PARTICLE = NEW MEANING","b1-tenses":"PAST ← NOW → FUTURE"
+};
 function lessonVisual(g){
  const v=LESSON_VISUALS[g.id]||["📘","💬","✨","LEARN","GRAMMAR"];
  const example=g.ex&&g.ex[0]?g.ex[0][0]:"Learn by example";
+ const formula=LESSON_FORMULAS[g.id]||"SUBJECT + VERB + COMPLEMENT";
  return `<div class="lesson-visual" role="img" aria-label="${esc(g.t)} visual explanation">
   <div class="lv-scene"><span class="lv-icon">${v[0]}</span><span class="lv-label">${v[3]}</span></div>
   <div class="lv-arrow">→</div>
   <div class="lv-scene"><span class="lv-icon">${v[1]}</span><span class="lv-label">${v[4]}</span></div>
   <div class="lv-example">${esc(example)}<small>${v[2]} &nbsp; • &nbsp; VISUAL MEMORY</small></div>
+  <div class="lv-formula"><small>GRAMMAR STRUCTURE</small>${esc(formula)}</div>
  </div>`;
 }
 function openLesson(id){
