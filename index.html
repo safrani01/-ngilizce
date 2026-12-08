@@ -1734,9 +1734,9 @@ function exampleFor(en){
 
 /* ================= kayıt ================= */
 const KEY="ingilizceYolu_v1";
-const DEF={settings:{accent:"en-US",voice:"",rate:0.9,goal:30,newPerDay:5,level:"A1",dark:false},cards:{},lessons:{},readings:{},xp:{},daily:{}};
+const DEF={settings:{language:"tr",accent:"en-US",voice:"",rate:0.9,goal:30,newPerDay:5,level:"A1",dark:false},cards:{},lessons:{},readings:{},xp:{},daily:{}};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S=Object.assign(structuredClone(DEF),S);S.settings=Object.assign({},DEF.settings,S.settings);
+S=Object.assign(structuredClone(DEF),S);S.settings=Object.assign({},DEF.settings,S.settings);if(!UI_LANGS.some(x=>x.id===S.settings.language))S.settings.language="tr";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* SRS: Leitner kutuları */
@@ -2217,11 +2217,85 @@ function openPhr(cid){
  $("#px").onclick=()=>runQueue(buildFromItems(shuffle(it).slice(0,12),["mcTr","order","listen","mcEn","speak"]).filter(q=>q.t!=="speak"||SR),{title:c.t});
 }
 
+
+/* ================= çok dilli arayüz =================
+   İlk aşamada gezinme, ana ekran, ayarlar ve ortak kontroller çevrilir.
+   Ders anlatımları ve kelime havuzları kaynak dilinde korunur. */
+const UI_LANGS=[
+ {id:"tr",name:"🇹🇷 Türkçe"},
+ {id:"de",name:"🇩🇪 Deutsch"},
+ {id:"es",name:"🇪🇸 Español"},
+ {id:"fr",name:"🇫🇷 Français"},
+ {id:"ar",name:"🇸🇦 العربية"},
+ {id:"pt",name:"🇵🇹 Português"},
+ {id:"ru",name:"🇷🇺 Русский"}
+];
+const UI_TEXT={
+de:{
+"Bugün":"Heute","Gramer":"Grammatik","Alıştırma":"Übungen","Kelime":"Vokabeln","Okuma":"Lesen","Kalıplar":"Redewendungen",
+"Ayarlar":"Einstellungen","Dil / Language":"Sprache","Aksan":"Akzent","Amerikan":"Amerikanisch","İngiliz":"Britisch","Ses":"Stimme","Otomatik":"Automatisch","Okuma hızı":"Lesegeschwindigkeit","Sesi dene":"Stimme testen","Başlangıç seviyesi":"Startniveau","Günlük yeni kelime":"Neue Wörter pro Tag","Günlük hedef (XP)":"Tagesziel (XP)","Gece modu":"Dunkelmodus","Kapalı":"Aus","Açık":"Ein","Telefona uygulama olarak kur":"Als App installieren","Yedekleme":"Datensicherung","İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.":"Dein Lernfortschritt wird im Browser dieses Geräts gespeichert. Erstelle vor einem Gerätewechsel oder dem Löschen der Browserdaten eine Sicherung.",
+"Yedeği indir":"Sicherung herunterladen","Yedeği yükle":"Sicherung wiederherstellen","İlerlemeyi sıfırla":"Fortschritt zurücksetzen","İlerleme":"Fortschritt","Son 7 gün":"Letzte 7 Tage","Günün ipucu":"Tipp des Tages","öğrenilen kelime":"Gelernte Wörter","çalışılan kelime":"Geübte Wörter","gramer dersi":"Grammatiklektionen","toplam XP":"XP insgesamt","Bugünkü ders tamam! 🌟":"Heutige Lektion abgeschlossen! 🌟","Bugünkü dersin hazır":"Deine heutige Lektion ist bereit","▶ Günlük dersi başlat":"▶ Tageslektion starten","Bir tur daha çalış":"Noch eine Runde üben","tekrar":"Wiederholungen","kart tekrar bekliyor":"Karten warten auf Wiederholung","Unutmadan önce tekrar etmek en etkili yoldur.":"Wiederholen vor dem Vergessen ist besonders effektiv.","Tekrar et":"Wiederholen","Sıradaki gramer dersi":"Nächste Grammatiklektion","Kur":"Installieren","Devam":"Weiter","Bitir":"Beenden","doğru":"Richtig","yanlış":"Falsch","Harika! ✓":"Großartig! ✓","Doğru! ✓":"Richtig! ✓","Çok iyi! ✓":"Sehr gut! ✓","Aferin! ✓":"Gut gemacht! ✓","Doğru cevap:":"Richtige Antwort:","Alıştırma tamamlandı":"Übung abgeschlossen","Mükemmel gidiyorsun!":"Du machst das großartig!","Güzel! Yanlışlar tekrar kartlarına eklendi.":"Gut gemacht! Fehler wurden zu den Wiederholungskarten hinzugefügt.","Pes etme; yanlışlar yakında tekrar karşına çıkacak.":"Nicht aufgeben – die Fehler kommen bald wieder.","Bu bölümde şimdilik çalışılacak bir şey yok":"In diesem Bereich gibt es momentan nichts zu üben","Yedek yüklendi ✓":"Sicherung wiederhergestellt ✓","Geçersiz yedek dosyası":"Ungültige Sicherungsdatei","Emin misin? Silmek için tekrar dokun":"Bist du sicher? Zum Löschen erneut tippen","Uygulama telefona kuruldu ✓":"App erfolgreich installiert ✓","Telefona kur":"App installieren"
+},
+es:{
+"Bugün":"Hoy","Gramer":"Gramática","Alıştırma":"Práctica","Kelime":"Vocabulario","Okuma":"Lectura","Kalıplar":"Expresiones",
+"Ayarlar":"Ajustes","Dil / Language":"Idioma","Aksan":"Acento","Amerikan":"Estadounidense","İngiliz":"Británico","Ses":"Voz","Otomatik":"Automático","Okuma hızı":"Velocidad de lectura","Sesi dene":"Probar voz","Başlangıç seviyesi":"Nivel inicial","Günlük yeni kelime":"Palabras nuevas al día","Günlük hedef (XP)":"Objetivo diario (XP)","Gece modu":"Modo oscuro","Kapalı":"Desactivado","Açık":"Activado","Telefona uygulama olarak kur":"Instalar como aplicación","Yedekleme":"Copia de seguridad","İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.":"Tu progreso se guarda en el navegador de este dispositivo. Haz una copia antes de cambiar de teléfono o borrar los datos del navegador.",
+"Yedeği indir":"Descargar copia","Yedeği yükle":"Restaurar copia","İlerlemeyi sıfırla":"Restablecer progreso","İlerleme":"Progreso","Son 7 gün":"Últimos 7 días","Günün ipucu":"Consejo del día","öğrenilen kelime":"Palabras aprendidas","çalışılan kelime":"Palabras practicadas","gramer dersi":"Lecciones de gramática","toplam XP":"XP total","Bugünkü ders tamam! 🌟":"¡Lección de hoy completada! 🌟","Bugünkü dersin hazır":"Tu lección de hoy está lista","▶ Günlük dersi başlat":"▶ Empezar lección diaria","Bir tur daha çalış":"Practicar otra ronda","tekrar":"repasos","kart tekrar bekliyor":"tarjetas pendientes de repaso","Unutmadan önce tekrar etmek en etkili yoldur.":"Repasar antes de olvidar es la forma más eficaz.","Tekrar et":"Repasar","Sıradaki gramer dersi":"Siguiente lección de gramática","Kur":"Instalar","Devam":"Continuar","Bitir":"Terminar","doğru":"correctas","yanlış":"incorrectas","Harika! ✓":"¡Genial! ✓","Doğru! ✓":"¡Correcto! ✓","Çok iyi! ✓":"¡Muy bien! ✓","Aferin! ✓":"¡Bien hecho! ✓","Doğru cevap:":"Respuesta correcta:","Alıştırma tamamlandı":"Práctica completada","Mükemmel gidiyorsun!":"¡Vas de maravilla!","Güzel! Yanlışlar tekrar kartlarına eklendi.":"¡Bien! Los errores se añadieron a las tarjetas de repaso.","Pes etme; yanlışlar yakında tekrar karşına çıkacak.":"No te rindas; pronto volverás a ver estos errores.","Bu bölümde şimdilik çalışılacak bir şey yok":"No hay nada que practicar aquí por ahora","Yedek yüklendi ✓":"Copia restaurada ✓","Geçersiz yedek dosyası":"Archivo de copia no válido","Emin misin? Silmek için tekrar dokun":"¿Seguro? Toca otra vez para borrar","Uygulama telefona kuruldu ✓":"Aplicación instalada ✓","Telefona kur":"Instalar aplicación"
+},
+fr:{
+"Bugün":"Aujourd’hui","Gramer":"Grammaire","Alıştırma":"Exercices","Kelime":"Vocabulaire","Okuma":"Lecture","Kalıplar":"Expressions",
+"Ayarlar":"Paramètres","Dil / Language":"Langue","Aksan":"Accent","Amerikan":"Américain","İngiliz":"Britannique","Ses":"Voix","Otomatik":"Automatique","Okuma hızı":"Vitesse de lecture","Sesi dene":"Tester la voix","Başlangıç seviyesi":"Niveau de départ","Günlük yeni kelime":"Nouveaux mots par jour","Günlük hedef (XP)":"Objectif quotidien (XP)","Gece modu":"Mode sombre","Kapalı":"Désactivé","Açık":"Activé","Telefona uygulama olarak kur":"Installer comme application","Yedekleme":"Sauvegarde","İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.":"Votre progression est enregistrée dans le navigateur de cet appareil. Faites une sauvegarde avant de changer de téléphone ou d’effacer les données du navigateur.",
+"Yedeği indir":"Télécharger la sauvegarde","Yedeği yükle":"Restaurer la sauvegarde","İlerlemeyi sıfırla":"Réinitialiser la progression","İlerleme":"Progression","Son 7 gün":"7 derniers jours","Günün ipucu":"Conseil du jour","öğrenilen kelime":"Mots appris","çalışılan kelime":"Mots pratiqués","gramer dersi":"Leçons de grammaire","toplam XP":"XP total","Bugünkü ders tamam! 🌟":"Leçon du jour terminée ! 🌟","Bugünkü dersin hazır":"Votre leçon du jour est prête","▶ Günlük dersi başlat":"▶ Commencer la leçon du jour","Bir tur daha çalış":"Faire un autre tour","tekrar":"révisions","kart tekrar bekliyor":"cartes à réviser","Unutmadan önce tekrar etmek en etkili yoldur.":"Réviser avant d’oublier est la méthode la plus efficace.","Tekrar et":"Réviser","Sıradaki gramer dersi":"Prochaine leçon de grammaire","Kur":"Installer","Devam":"Continuer","Bitir":"Terminer","doğru":"correctes","yanlış":"incorrectes","Harika! ✓":"Excellent ! ✓","Doğru! ✓":"Correct ! ✓","Çok iyi! ✓":"Très bien ! ✓","Aferin! ✓":"Bravo ! ✓","Doğru cevap:":"Bonne réponse :","Alıştırma tamamlandı":"Exercice terminé","Mükemmel gidiyorsun!":"Vous progressez très bien !","Güzel! Yanlışlar tekrar kartlarına eklendi.":"Bien ! Les erreurs ont été ajoutées aux cartes de révision.","Pes etme; yanlışlar yakında tekrar karşına çıkacak.":"Ne baissez pas les bras ; ces erreurs reviendront bientôt.","Bu bölümde şimdilik çalışılacak bir şey yok":"Rien à pratiquer dans cette section pour le moment","Yedek yüklendi ✓":"Sauvegarde restaurée ✓","Geçersiz yedek dosyası":"Fichier de sauvegarde invalide","Emin misin? Silmek için tekrar dokun":"Confirmer ? Appuyez encore pour supprimer","Uygulama telefona kuruldu ✓":"Application installée ✓","Telefona kur":"Installer l’application"
+},
+ar:{
+"Bugün":"اليوم","Gramer":"القواعد","Alıştırma":"التدريب","Kelime":"المفردات","Okuma":"القراءة","Kalıplar":"العبارات",
+"Ayarlar":"الإعدادات","Dil / Language":"اللغة","Aksan":"اللهجة","Amerikan":"أمريكية","İngiliz":"بريطانية","Ses":"الصوت","Otomatik":"تلقائي","Okuma hızı":"سرعة القراءة","Sesi dene":"اختبار الصوت","Başlangıç seviyesi":"مستوى البداية","Günlük yeni kelime":"كلمات جديدة يوميًا","Günlük hedef (XP)":"الهدف اليومي (XP)","Gece modu":"الوضع الداكن","Kapalı":"إيقاف","Açık":"تشغيل","Telefona uygulama olarak kur":"تثبيت كتطبيق","Yedekleme":"النسخ الاحتياطي","İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.":"يُحفظ تقدمك في متصفح هذا الجهاز. أنشئ نسخة احتياطية قبل تغيير الهاتف أو حذف بيانات المتصفح.",
+"Yedeği indir":"تنزيل النسخة الاحتياطية","Yedeği yükle":"استعادة النسخة الاحتياطية","İlerlemeyi sıfırla":"إعادة ضبط التقدم","İlerleme":"التقدم","Son 7 gün":"آخر 7 أيام","Günün ipucu":"نصيحة اليوم","öğrenilen kelime":"كلمات تم تعلمها","çalışılan kelime":"كلمات تمت ممارستها","gramer dersi":"دروس القواعد","toplam XP":"إجمالي XP","Bugünkü ders tamam! 🌟":"اكتمل درس اليوم! 🌟","Bugünkü dersin hazır":"درس اليوم جاهز","▶ Günlük dersi başlat":"▶ ابدأ درس اليوم","Bir tur daha çalış":"تدرب جولة أخرى","tekrar":"مراجعات","kart tekrar bekliyor":"بطاقات بانتظار المراجعة","Unutmadan önce tekrar etmek en etkili yoldur.":"المراجعة قبل النسيان هي الطريقة الأكثر فعالية.","Tekrar et":"راجع","Sıradaki gramer dersi":"درس القواعد التالي","Kur":"تثبيت","Devam":"متابعة","Bitir":"إنهاء","doğru":"صحيح","yanlış":"خطأ","Harika! ✓":"رائع! ✓","Doğru! ✓":"صحيح! ✓","Çok iyi! ✓":"جيد جدًا! ✓","Aferin! ✓":"أحسنت! ✓","Doğru cevap:":"الإجابة الصحيحة:","Alıştırma tamamlandı":"اكتمل التدريب","Mükemmel gidiyorsun!":"أداؤك ممتاز!","Güzel! Yanlışlar tekrar kartlarına eklendi.":"جيد! أُضيفت الأخطاء إلى بطاقات المراجعة.","Pes etme; yanlışlar yakında tekrar karşına çıkacak.":"لا تستسلم؛ ستظهر هذه الأخطاء مجددًا قريبًا.","Bu bölümde şimdilik çalışılacak bir şey yok":"لا يوجد ما تتدرب عليه في هذا القسم حاليًا","Yedek yüklendi ✓":"تمت استعادة النسخة الاحتياطية ✓","Geçersiz yedek dosyası":"ملف النسخة الاحتياطية غير صالح","Emin misin? Silmek için tekrar dokun":"هل أنت متأكد؟ اضغط مرة أخرى للحذف","Uygulama telefona kuruldu ✓":"تم تثبيت التطبيق ✓","Telefona kur":"تثبيت التطبيق"
+},
+pt:{
+"Bugün":"Hoje","Gramer":"Gramática","Alıştırma":"Prática","Kelime":"Vocabulário","Okuma":"Leitura","Kalıplar":"Expressões",
+"Ayarlar":"Configurações","Dil / Language":"Idioma","Aksan":"Sotaque","Amerikan":"Americano","İngiliz":"Britânico","Ses":"Voz","Otomatik":"Automático","Okuma hızı":"Velocidade de leitura","Sesi dene":"Testar voz","Başlangıç seviyesi":"Nível inicial","Günlük yeni kelime":"Palavras novas por dia","Günlük hedef (XP)":"Meta diária (XP)","Gece modu":"Modo escuro","Kapalı":"Desativado","Açık":"Ativado","Telefona uygulama olarak kur":"Instalar como aplicativo","Yedekleme":"Backup","İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.":"Seu progresso fica salvo no navegador deste dispositivo. Faça um backup antes de trocar de telefone ou apagar os dados do navegador.",
+"Yedeği indir":"Baixar backup","Yedeği yükle":"Restaurar backup","İlerlemeyi sıfırla":"Redefinir progresso","İlerleme":"Progresso","Son 7 gün":"Últimos 7 dias","Günün ipucu":"Dica do dia","öğrenilen kelime":"Palavras aprendidas","çalışılan kelime":"Palavras praticadas","gramer dersi":"Aulas de gramática","toplam XP":"XP total","Bugünkü ders tamam! 🌟":"Aula de hoje concluída! 🌟","Bugünkü dersin hazır":"Sua aula de hoje está pronta","▶ Günlük dersi başlat":"▶ Começar aula diária","Bir tur daha çalış":"Praticar mais uma rodada","tekrar":"revisões","kart tekrar bekliyor":"cartões aguardando revisão","Unutmadan önce tekrar etmek en etkili yoldur.":"Revisar antes de esquecer é a maneira mais eficaz.","Tekrar et":"Revisar","Sıradaki gramer dersi":"Próxima aula de gramática","Kur":"Instalar","Devam":"Continuar","Bitir":"Finalizar","doğru":"corretas","yanlış":"incorretas","Harika! ✓":"Ótimo! ✓","Doğru! ✓":"Correto! ✓","Çok iyi! ✓":"Muito bem! ✓","Aferin! ✓":"Parabéns! ✓","Doğru cevap:":"Resposta correta:","Alıştırma tamamlandı":"Prática concluída","Mükemmel gidiyorsun!":"Você está indo muito bem!","Güzel! Yanlışlar tekrar kartlarına eklendi.":"Muito bem! Os erros foram adicionados aos cartões de revisão.","Pes etme; yanlışlar yakında tekrar karşına çıkacak.":"Não desista; você verá esses erros novamente em breve.","Bu bölümde şimdilik çalışılacak bir şey yok":"Não há nada para praticar nesta seção por enquanto","Yedek yüklendi ✓":"Backup restaurado ✓","Geçersiz yedek dosyası":"Arquivo de backup inválido","Emin misin? Silmek için tekrar dokun":"Tem certeza? Toque novamente para apagar","Uygulama telefona kuruldu ✓":"Aplicativo instalado ✓","Telefona kur":"Instalar aplicativo"
+},
+ru:{
+"Bugün":"Сегодня","Gramer":"Грамматика","Alıştırma":"Практика","Kelime":"Слова","Okuma":"Чтение","Kalıplar":"Выражения",
+"Ayarlar":"Настройки","Dil / Language":"Язык","Aksan":"Акцент","Amerikan":"Американский","İngiliz":"Британский","Ses":"Голос","Otomatik":"Автоматически","Okuma hızı":"Скорость чтения","Sesi dene":"Проверить голос","Başlangıç seviyesi":"Начальный уровень","Günlük yeni kelime":"Новых слов в день","Günlük hedef (XP)":"Дневная цель (XP)","Gece modu":"Тёмная тема","Kapalı":"Выкл.","Açık":"Вкл.","Telefona uygulama olarak kur":"Установить как приложение","Yedekleme":"Резервная копия","İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.":"Ваш прогресс хранится в браузере этого устройства. Создайте резервную копию перед сменой телефона или очисткой данных браузера.",
+"Yedeği indir":"Скачать копию","Yedeği yükle":"Восстановить копию","İlerlemeyi sıfırla":"Сбросить прогресс","İlerleme":"Прогресс","Son 7 gün":"Последние 7 дней","Günün ipucu":"Совет дня","öğrenilen kelime":"Выученные слова","çalışılan kelime":"Изученные слова","gramer dersi":"Уроки грамматики","toplam XP":"Всего XP","Bugünkü ders tamam! 🌟":"Сегодняшний урок завершён! 🌟","Bugünkü dersin hazır":"Ваш сегодняшний урок готов","▶ Günlük dersi başlat":"▶ Начать урок дня","Bir tur daha çalış":"Повторить ещё раз","tekrar":"повторов","kart tekrar bekliyor":"карточек ждут повторения","Unutmadan önce tekrar etmek en etkili yoldur.":"Повторение до того, как вы забудете, — самый эффективный способ.","Tekrar et":"Повторить","Sıradaki gramer dersi":"Следующий урок грамматики","Kur":"Установить","Devam":"Продолжить","Bitir":"Завершить","doğru":"верно","yanlış":"неверно","Harika! ✓":"Отлично! ✓","Doğru! ✓":"Правильно! ✓","Çok iyi! ✓":"Очень хорошо! ✓","Aferin! ✓":"Молодец! ✓","Doğru cevap:":"Правильный ответ:","Alıştırma tamamlandı":"Практика завершена","Mükemmel gidiyorsun!":"Вы отлично справляетесь!","Güzel! Yanlışlar tekrar kartlarına eklendi.":"Хорошо! Ошибки добавлены в карточки для повторения.","Pes etme; yanlışlar yakında tekrar karşına çıkacak.":"Не сдавайтесь — эти ошибки скоро встретятся снова.","Bu bölümde şimdilik çalışılacak bir şey yok":"В этом разделе пока нечего повторять","Yedek yüklendi ✓":"Резервная копия восстановлена ✓","Geçersiz yedek dosyası":"Недопустимый файл резервной копии","Emin misin? Silmek için tekrar dokun":"Вы уверены? Нажмите ещё раз для удаления","Uygulama telefona kuruldu ✓":"Приложение установлено ✓","Telefona kur":"Установить приложение"
+}
+};
+const uiOriginals=new WeakMap();
+function translateUI(){
+ const lang=S.settings.language||"tr",dict=UI_TEXT[lang]||{};
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  const parent=node.parentElement;
+  if(!parent||parent.closest("script,style,.lesson-body,.tr,[data-no-translate]"))continue;
+  if(!uiOriginals.has(node))uiOriginals.set(node,node.nodeValue);
+  const original=uiOriginals.get(node),trimmed=original.trim();
+  if(!trimmed)continue;
+  const translated=dict[trimmed];
+  if(translated!==undefined){
+   const lead=original.match(/^\s*/)?.[0]||"",tail=original.match(/\s*$/)?.[0]||"";
+   node.nodeValue=lead+translated+tail;
+  }else if(lang==="tr"&&node.nodeValue!==original)node.nodeValue=original;
+ }
+}
+let uiObserver;
+function startUITranslation(){
+ translateUI();
+ if(uiObserver)uiObserver.disconnect();
+ uiObserver=new MutationObserver(()=>translateUI());
+ uiObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+
 /* ================= AYARLAR ================= */
 function openSettings(){
  const s=S.settings;loadVoices();
  const vs=VOICES.filter(v=>v.lang.replace("_","-").startsWith(s.accent.slice(0,5)));
  $("#sheet").innerHTML=`<div class="sh"><div class="row"><h2 class="grow" style="margin:0">Ayarlar</h2><button class="iconbtn" id="sx">✕</button></div>
+ <div class="set"><span>Dil / Language</span><select id="sLanguage">${UI_LANGS.map(l=>`<option value="${l.id}" ${l.id===(s.language||"tr")?"selected":""}>${l.name}</option>`).join("")}</select></div>
  <div class="set"><span>Aksan</span><select id="sa"><option value="en-US" ${s.accent==="en-US"?"selected":""}>🇺🇸 Amerikan</option><option value="en-GB" ${s.accent==="en-GB"?"selected":""}>🇬🇧 İngiliz</option></select></div>
  <div class="set"><span>Ses</span><select id="sv"><option value="">Otomatik</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
  <div class="set"><span>Okuma hızı <b id="srv">${s.rate}</b></span><input type="range" id="sr" min="0.5" max="1.2" step="0.05" value="${s.rate}"></div>
@@ -2236,7 +2310,8 @@ function openSettings(){
  <button class="btn soft" style="width:100%;margin-top:18px;color:var(--bad)" id="brs">İlerlemeyi sıfırla</button>
  <p class="small muted center" style="margin-top:16px">İngilizce Yolu · A1 → B1<br>${WORDS.length} kelime · ${VERBS.length} düzensiz fiil · ${ALLG.length} gramer dersi · ${READINGS.length} okuma metni · ${PHR.length} kalıp ifade</p></div>`;
  $("#sheet").classList.add("open");
- const upd=()=>{save();refreshBadge()};
+ const upd=()=>{save();refreshBadge();translateUI()};
+ $("#sLanguage").onchange=e=>{s.language=e.target.value;upd();openSettings();nav(TAB)};
  $("#sx").onclick=()=>{$("#sheet").classList.remove("open");nav(TAB)};
  $("#sheet").onclick=e=>{if(e.target.id==="sheet"){$("#sheet").classList.remove("open");nav(TAB)}};
  $("#sa").onchange=e=>{s.accent=e.target.value;s.voice="";upd();openSettings()};
@@ -2263,7 +2338,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventLi
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if(TAB==="home"&&!$("#runner.open"))VIEWS.home()});
 addEventListener("appinstalled",()=>{INSTALL=null;toast("Uygulama telefona kuruldu ✓");if(TAB==="home")VIEWS.home()});
 function installApp(){
- if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;if(TAB==="home")VIEWS.home()});return}
+ if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;if(TAB==="home")VIEWS.home();translateUI()});return}
  const how=isIOS?"<b>iPhone / iPad (Safari):</b><br>1. Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokun.<br>2. <b>Ana Ekrana Ekle</b>'yi seç.<br>3. Sağ üstte <b>Ekle</b>'ye dokun.":"<b>Android (Chrome):</b><br>1. Sağ üstteki <b>⋮</b> menüsüne dokun.<br>2. <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.<br>3. <b>Yükle</b>'ye dokun.";
  $("#sheet").innerHTML=`<div class="sh"><div class="row"><h2 class="grow" style="margin:0">📲 Telefona kur</h2><button class="iconbtn" id="ix">✕</button></div>
  <p>${how}</p>${location.protocol.startsWith("http")?"":`<div class="tip">Kurulum için uygulamanın bir internet adresinden açılması gerekir (ör. GitHub Pages). Dosyayı doğrudan açtığında tarayıcı kurulum seçeneği sunmaz.</div>`}
@@ -2276,7 +2351,7 @@ function init(){
  $("nav.tabs .in").innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
  $$("nav.tabs button").forEach(b=>b.onclick=()=>{PLAYING=false;speechSynthesis&&speechSynthesis.cancel();nav(b.dataset.t)});
  $("#gear").onclick=openSettings;$("#rclose").onclick=()=>{if(!RQ||RQ.i>=RQ.q.length||Date.now()-cT<3000){closeRunner();return}cT=Date.now();toast("Çıkmak için ✕ düğmesine tekrar dokun",3000)};
- refreshBadge();nav("home");
+ refreshBadge();startUITranslation();nav("home");
 }
 init();
 
