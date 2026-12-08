@@ -2501,6 +2501,17 @@ ru:{
 };
 Object.entries(UI_EXTRA).forEach(([lang,dict])=>Object.assign(UI_TEXT[lang],dict));
 
+const UI_VISUAL_LABELS={
+de:{"VISUAL MEMORY":"VISUELLES LERNEN","GRAMMAR STRUCTURE":"GRAMMATIKSTRUKTUR"},
+es:{"VISUAL MEMORY":"MEMORIA VISUAL","GRAMMAR STRUCTURE":"ESTRUCTURA GRAMATICAL"},
+fr:{"VISUAL MEMORY":"MÉMOIRE VISUELLE","GRAMMAR STRUCTURE":"STRUCTURE GRAMMATICALE"},
+ar:{"VISUAL MEMORY":"التعلّم البصري","GRAMMAR STRUCTURE":"تركيب القاعدة"},
+pt:{"VISUAL MEMORY":"MEMÓRIA VISUAL","GRAMMAR STRUCTURE":"ESTRUTURA GRAMATICAL"},
+ru:{"VISUAL MEMORY":"ЗРИТЕЛЬНАЯ ПАМЯТЬ","GRAMMAR STRUCTURE":"ГРАММАТИЧЕСКАЯ СХЕМА"}
+};
+Object.entries(UI_VISUAL_LABELS).forEach(([lang,dict])=>Object.assign(UI_TEXT[lang],dict));
+
+
 const uiOriginals=new WeakMap(),uiAttributeOriginals=new WeakMap();
 function translateUI(){
  const lang=S.settings.language||"tr",dict=UI_TEXT[lang]||{};
