@@ -2278,7 +2278,7 @@ function translateUI(){
   const translated=dict[trimmed];
   if(translated!==undefined){
    const lead=original.match(/^\s*/)?.[0]||"",tail=original.match(/\s*$/)?.[0]||"";
-   node.nodeValue=lead+translated+tail;
+   const nextText=lead+translated+tail;if(node.nodeValue!==nextText)node.nodeValue=nextText;
   }else if(lang==="tr"&&node.nodeValue!==original)node.nodeValue=original;
  }
 }
