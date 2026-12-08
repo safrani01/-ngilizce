@@ -1,23 +1,37 @@
-// İngilizce Yolu – çevrimdışı çalışma ve güncel sürüm kontrolü
-const CACHE="ingilizce-yolu-2026-12-08-v2";
-const FILES=["./","./index.html","./manifest.webmanifest","./logo.svg","./icon-192.png","./icon-512.png","./icon-maskable.png","./apple-touch-icon.png"];
-self.addEventListener("install",e=>{
- e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));
- self.skipWaiting();
+// İngilizce Yolu – güvenli çevrimdışı önbellek
+const CACHE="ingilizce-yolu-2026-12-08-v3";
+const CORE=["./","./index.html","./manifest.webmanifest","./logo.svg"];
+self.addEventListener("install",event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await Promise.all(CORE.map(async path=>{
+   try { const response=await fetch(path,{cache:"no-cache"}); if(response.ok) await cache.put(path,response); } catch(_){}
+  }));
+  await self.skipWaiting();
+ })());
 });
-self.addEventListener("activate",e=>{
- e.waitUntil(caches.keys()
-  .then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
-  .then(()=>self.clients.claim()));
+self.addEventListener("activate",event=>{
+ event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));
+  await self.clients.claim();
+ })());
 });
-self.addEventListener("fetch",e=>{
- if(e.request.method!=="GET")return;
- if(e.request.mode==="navigate"){
-  e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{
-   if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put("./index.html",copy));}
-   return r;
-  }).catch(()=>caches.match("./index.html")));
+self.addEventListener("fetch",event=>{
+ if(event.request.method!=="GET")return;
+ if(event.request.mode==="navigate"){
+  event.respondWith((async()=>{
+   try {
+    const response=await fetch(event.request,{cache:"no-cache"});
+    if(response.ok){const cache=await caches.open(CACHE);await cache.put("./index.html",response.clone());}
+    return response;
+   } catch(_){return (await caches.match("./index.html")) || Response.error();}
+  })());
   return;
  }
- e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
+ event.respondWith((async()=>{
+  const cached=await caches.match(event.request);
+  if(cached)return cached;
+  return fetch(event.request);
+ })());
 });
