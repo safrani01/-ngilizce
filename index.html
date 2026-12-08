@@ -2509,7 +2509,7 @@ function translateUI(){
   if(translated!==undefined){
    const lead=original.match(/^\\s*/)?.[0]||"",tail=original.match(/\\s*$/)?.[0]||"";
    const nextText=lead+translated+tail;if(node.nodeValue!==nextText)node.nodeValue=nextText;
-  }else if(lang==="tr"&&node.nodeValue!==original)node.nodeValue=original;
+  }else if(node.nodeValue!==original)node.nodeValue=original;
  }
  const attrs=["placeholder","title","aria-label"];
  document.querySelectorAll("input,textarea,button,select,[title],[aria-label]").forEach(el=>{
@@ -2520,7 +2520,7 @@ function translateUI(){
    if(!(attr in originals))originals[attr]=el.getAttribute(attr);
    const original=originals[attr],translated=dict[original];
    if(translated!==undefined)el.setAttribute(attr,translated);
-   else if(lang==="tr")el.setAttribute(attr,original);
+   else el.setAttribute(attr,original);
   });
  });
 }
