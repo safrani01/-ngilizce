@@ -2309,7 +2309,7 @@ VIEWS.read=sub=>{
  let h=`<div class="card"><b>Okuma kütüphanesi · ${stories.length} hikâye</b><div class="small muted">Seviyeni seç. Hikâyeyi açıp dinleyebilir, Türkçe çeviriyi görebilir ve anlama sorularını çözebilirsin.</div></div>`;
  LEVELS.forEach(L=>{const group=stories.filter(r=>r.lvl===L);h+=`<h2 class="sec">${L} · ${group.length} hikâye</h2><div class="card list">`+group.map(r=>`<button type="button" class="item" data-r="${r.id}" style="width:100%;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer"><span class="grow"><b>${esc(r.t)}</b><span class="small muted" style="display:block">${r.s.length} cümle · ${S.readings[r.id]?"Tamamlandı":"Okumaya başla"}</span></span>${S.readings[r.id]?'<span class="done">✓</span>':"<span class='muted'>›</span>"}</button>`).join("")+(group.length?"":"<p class='small muted'>Bu seviyede henüz hikâye yok.</p>")+"</div>"});
  main().innerHTML=h;
- $("[data-r]").forEach(e=>e.addEventListener("click",()=>openReading(e.dataset.r)));
+ $("[data-r]").forEach(e=>e.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();openReading(e.dataset.r)}));
 };
 function openReading(id){
  const r=READINGS.find(x=>x.id===id);if(!r){toast("Bu hikâye bulunamadı. Okuma kütüphanesini yeniden aç.");VIEWS.read();return}PLAYING=false;
