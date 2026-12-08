@@ -5,6 +5,8 @@
 <meta name="apple-mobile-web-app-title" content="İngilizce Yolu">
 <title>İngilizce Yolu · A1 → B1</title>
 <meta name="claude:search" content="A Turkish-language English learning app from level A1 to B1. Learners study grammar lessons explained in Turkish, practise vocabulary with spaced-repetition flashcards, typing, dictation, sentence building and pronunciation drills, read graded texts with tap-to-hear words, and browse travel phrasebooks for airports, hotels and restaurants. Clean mobile layout with a bottom tab bar, daily goal ring and streak.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f5f6b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23f6c66b' font-family='Arial' font-weight='bold'%3EEn%3C/text%3E%3C/svg%3E">
 <style>:root{--bg:#f6f3ec;--card:#fff;--ink:#1d2a33;--mut:#6b7780;--line:#e6e0d4;--pri:#1f5f6b;--pri2:#2b7d8b;--acc:#e3a33b;--ok:#2e8b57;--okbg:#e5f4ea;--bad:#c4473a;--badbg:#fbe9e6;--r:16px;--sh:0 2px 10px rgba(30,40,50,.07)}
 body.dark{--bg:#12191d;--card:#1b252b;--ink:#e8ecee;--mut:#93a1a9;--line:#2a363d;--pri:#4fb0bf;--pri2:#62c3d2;--okbg:#18352a;--badbg:#3a1f1c;--sh:none}
@@ -1815,6 +1817,7 @@ VIEWS.home=()=>{
   <button class="btn big acc" style="margin-top:14px" id="startDaily">${doneToday?"Bir tur daha çalış":"▶ Günlük dersi başlat"}</button></div>
  ${due?`<div class="card row"><div class="grow"><b>${due} kart tekrar bekliyor</b><div class="small muted">Unutmadan önce tekrar etmek en etkili yoldur.</div></div><button class="btn" id="revNow">Tekrar et</button></div>`:""}
  ${nl?`<div class="card row" id="goLesson" style="cursor:pointer"><div class="grow"><div class="small muted">Sıradaki gramer dersi</div><b>${esc(nl.t)}</b> <span class="lvl ${nl.lvl}">${nl.lvl}</span><div class="small muted">${esc(nl.s)}</div></div><span style="font-size:22px">›</span></div>`:""}
+ ${!isStandalone()?`<div class="card row"><div style="font-size:30px">📲</div><div class="grow"><b>Telefona uygulama olarak kur</b><div class="small muted">Simgesiyle açılsın, internetsiz de çalışsın.</div></div><button class="btn" id="instB">Kur</button></div>`:""}
  <h2 class="sec">İlerleme</h2>
  <div class="card"><div class="stats"><div><b>${learned}</b><span>öğrenilen kelime</span></div><div><b>${seenW}</b><span>çalışılan kelime</span></div><div><b>${lessonsDone}/${ALLG.length}</b><span>gramer dersi</span></div><div><b>${totalXP()}</b><span>toplam XP</span></div></div>
  <div style="margin-top:14px">${lv}</div></div>
@@ -1822,6 +1825,7 @@ VIEWS.home=()=>{
  <div class="card"><div class="small muted">💡 Günün ipucu</div><div>${TIPS[dayNum()%TIPS.length]}</div></div>`;
  $("#startDaily").onclick=()=>runQueue(buildDaily(),{title:"Günlük ders",daily:true});
  const r=$("#revNow");if(r)r.onclick=()=>runQueue(buildFromItems(dueItems().slice(0,20),["auto"]),{title:"Tekrar"});
+ const ib=$("#instB");if(ib)ib.onclick=installApp;
  const g=$("#goLesson");if(g)g.onclick=()=>{nav("gram");openLesson(nl.id)};
 };
 
@@ -2181,6 +2185,7 @@ function openSettings(){
  <div class="set"><span>Günlük yeni kelime</span><select id="sn">${[3,5,8,10,15].map(n=>`<option ${n==s.newPerDay?"selected":""}>${n}</option>`).join("")}</select></div>
  <div class="set"><span>Günlük hedef (XP)</span><select id="sg">${[20,30,50,80,120].map(n=>`<option ${n==s.goal?"selected":""}>${n}</option>`).join("")}</select></div>
  <div class="set"><span>Gece modu</span><select id="sd"><option value="0">Kapalı</option><option value="1" ${s.dark?"selected":""}>Açık</option></select></div>
+ <button class="btn" style="width:100%;margin-top:14px" id="sinst">📲 Telefona uygulama olarak kur</button>
  <h3 style="margin:18px 0 6px">Yedekleme</h3><p class="small muted" style="margin:0 0 8px">İlerlemen bu cihazın tarayıcısında saklanır. Telefon değiştirirken ya da tarayıcı verisini silmeden önce yedek al.</p>
  <div class="grid2"><button class="btn soft" id="bx">⬇ Yedeği indir</button><button class="btn soft" id="bi">⬆ Yedeği yükle</button></div><input type="file" id="bf" accept=".json,application/json" style="display:none">
  <button class="btn soft" style="width:100%;margin-top:18px;color:var(--bad)" id="brs">İlerlemeyi sıfırla</button>
@@ -2198,11 +2203,28 @@ function openSettings(){
  $("#sg").onchange=e=>{s.goal=+e.target.value;upd()};
  $("#sd").onchange=e=>{s.dark=e.target.value==="1";document.body.classList.toggle("dark",s.dark);upd()};
  $("#bx").onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`ingilizce-yolu-yedek-${dayKey()}.json`;a.click()};
+ $("#sinst").onclick=installApp;
  $("#bi").onclick=()=>$("#bf").click();
  $("#bf").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.cards)throw 0;S=Object.assign(structuredClone(DEF),d);S.settings=Object.assign({},DEF.settings,d.settings);save();toast("Yedek yüklendi ✓");$("#sheet").classList.remove("open");nav("home")}catch(x){toast("Geçersiz yedek dosyası")}};rd.readAsText(f)};
  let rT=0;$("#brs").onclick=()=>{if(Date.now()-rT>4000){rT=Date.now();$("#brs").textContent="Emin misin? Silmek için tekrar dokun";return}{S=structuredClone(DEF);save();$("#sheet").classList.remove("open");nav("home")}};
 }
 
+
+/* ================= PWA kurulum ================= */
+let INSTALL=null;
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if(TAB==="home"&&!$("#runner.open"))VIEWS.home()});
+addEventListener("appinstalled",()=>{INSTALL=null;toast("Uygulama telefona kuruldu ✓");if(TAB==="home")VIEWS.home()});
+function installApp(){
+ if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>{INSTALL=null;if(TAB==="home")VIEWS.home()});return}
+ const how=isIOS?"<b>iPhone / iPad (Safari):</b><br>1. Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokun.<br>2. <b>Ana Ekrana Ekle</b>'yi seç.<br>3. Sağ üstte <b>Ekle</b>'ye dokun.":"<b>Android (Chrome):</b><br>1. Sağ üstteki <b>⋮</b> menüsüne dokun.<br>2. <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.<br>3. <b>Yükle</b>'ye dokun.";
+ $("#sheet").innerHTML=`<div class="sh"><div class="row"><h2 class="grow" style="margin:0">📲 Telefona kur</h2><button class="iconbtn" id="ix">✕</button></div>
+ <p>${how}</p>${location.protocol.startsWith("http")?"":`<div class="tip">Kurulum için uygulamanın bir internet adresinden açılması gerekir (ör. GitHub Pages). Dosyayı doğrudan açtığında tarayıcı kurulum seçeneği sunmaz.</div>`}
+ <p class="small muted">Kurulduktan sonra uygulama kendi simgesiyle açılır, adres çubuğu görünmez ve internet olmadan da çalışır. (Sesli okuma, telefonun kendi sesleriyle çevrimdışı da çalışır; konuşma tanıma için internet gerekebilir.)</p></div>`;
+ $("#sheet").classList.add("open");$("#ix").onclick=()=>$("#sheet").classList.remove("open");
+}
 /* ================= başlat ================= */
 function init(){
  document.body.classList.toggle("dark",!!S.settings.dark);
