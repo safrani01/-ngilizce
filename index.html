@@ -43,6 +43,15 @@ h2.sec{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.
 .btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
 .btn.soft{background:var(--line);color:var(--ink)}
 .btn.acc{background:var(--acc);color:#2b1d05}
+.translator textarea{width:100%;min-height:108px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);font:inherit}
+.translator select{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.translator .langrow{display:flex;align-items:center;gap:8px;margin:10px 0}
+.translator .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.translator .tools .btn{font-size:13px;padding:9px 12px}
+.translator .result{white-space:pre-wrap;min-height:65px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.translator .result:empty:before{content:"Çeviri burada görünecek.";color:var(--mut)}
+.translator .status{font-size:12px;color:var(--mut);margin-top:7px;min-height:18px}
+.translator .swap{width:38px;height:40px;border-radius:10px;background:var(--line);flex:none}
 .btn:disabled{opacity:.45}
 .hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
 .hero .muted{color:#d8eef1}
@@ -1832,6 +1841,16 @@ VIEWS.home=()=>{
   const p=(ws.filter(w=>status(w.id)===2).length+gs.filter(g=>S.lessons[g.id]&&S.lessons[g.id].done).length*8)/(ws.length+gs.length*8);
   lv+=`<div class="row" style="margin:8px 0"><span class="lvl ${L}">${L}</span><div class="bar grow"><i style="width:${Math.round(p*100)}%"></i></div><span class="small muted">%${Math.round(p*100)}</span></div>`});
  main().innerHTML=`
+ <section class="card translator" aria-label="Çeviri aracı">
+  <div class="row"><div class="grow"><b style="font-size:18px">🌍 Hızlı çeviri</b><div class="small muted">Yaz, konuş veya fotoğraf / belge ekle</div></div><span class="lvl A1">Çeviri</span></div>
+  <div class="langrow"><select id="trFrom" aria-label="Kaynak dil"><option value="auto">Otomatik algıla</option></select><button class="swap" id="trSwap" title="Dilleri değiştir">⇄</button><select id="trTo" aria-label="Hedef dil"></select></div>
+  <textarea id="trInput" placeholder="Çevirmek istediğin metni buraya yaz..." maxlength="5000"></textarea>
+  <div class="tools"><button class="btn" id="trGo">Çevir</button><button class="btn soft" id="trMic">🎙️ Konuş</button><button class="btn soft" id="trCamera">📷 Kamera / Fotoğraf</button><button class="btn soft" id="trDoc">📄 Belge</button></div>
+  <input id="trImageFile" type="file" accept="image/*" capture="environment" hidden><input id="trDocFile" type="file" accept=".pdf,.txt,.md" hidden>
+  <div class="small muted" style="margin:12px 0 6px">Çeviri sonucu</div><div class="result" id="trOutput" aria-live="polite"></div>
+  <div class="tools"><button class="btn soft" id="trCopy">📋 Kopyala</button><button class="btn soft" id="trSpeak">🔊 Seslendir</button></div>
+  <div class="status" id="trStatus">Metin çevirisi internet bağlantısı gerektirir. Görsel OCR ve PDF metin çıkarma ilk kullanımda ek bileşen yükler.</div>
+ </section>
  <div class="card hero"><div class="ringwrap">${ringSVG(todayXP(),S.settings.goal)}
   <div class="grow"><div style="font-size:20px;font-weight:700">${doneToday?"Bugünkü ders tamam! 🌟":"Bugünkü dersin hazır"}</div>
   <div class="muted small">${nw} yeni kelime · ${due} tekrar · gramer ve dinleme</div>
@@ -1845,11 +1864,56 @@ VIEWS.home=()=>{
  <div style="margin-top:14px">${lv}</div></div>
  <div class="card"><b>Son 7 gün</b><div class="week" style="margin-top:10px">${week}</div></div>
  <div class="card"><div class="small muted">💡 Günün ipucu</div><div>${TIPS[dayNum()%TIPS.length]}</div></div>`;
+ bindTranslator();
  $("#startDaily").onclick=()=>runQueue(buildDaily(),{title:"Günlük ders",daily:true});
  const r=$("#revNow");if(r)r.onclick=()=>runQueue(buildFromItems(dueItems().slice(0,20),["auto"]),{title:"Tekrar"});
  const ib=$("#instB");if(ib)ib.onclick=installApp;
  const g=$("#goLesson");if(g)g.onclick=()=>{nav("gram");openLesson(nl.id)};
 };
+
+/* ================= hızlı çeviri ================= */
+const TRANSLATE_LANGS=[["tr","Türkçe"],["en","English"],["de","Deutsch"],["es","Español"],["fr","Français"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["pl","Polski"],["ru","Русский"],["ar","العربية"],["zh","中文"],["ja","日本語"],["ko","한국어"],["el","Ελληνικά"]];
+let translatorBound=false,translatorBusy=false;
+function bindTranslator(){
+ if(translatorBound)return;translatorBound=true;
+ const id=x=>document.getElementById(x),from=id("trFrom"),to=id("trTo"),input=id("trInput"),output=id("trOutput"),status=id("trStatus");
+ if(!from||!to)return;
+ from.innerHTML='<option value="auto">Otomatik algıla</option>'+TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");
+ to.innerHTML=TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");to.value="en";
+ const msg=t=>status.textContent=t;
+ const translate=async()=>{const text=input.value.trim();if(!text){msg("Önce metin yaz veya sesle gir.");return}if(translatorBusy)return;translatorBusy=true;id("trGo").disabled=true;msg("Çeviri hazırlanıyor…");try{
+  const pair=(from.value==="auto"?"autodetect":from.value)+"|"+to.value;
+  const response=await fetch("https://api.mymemory.translated.net/get?"+new URLSearchParams({q:text,langpair:pair}));
+  if(!response.ok)throw new Error("Çeviri servisine ulaşılamadı.");const data=await response.json();
+  if(data.responseStatus!==200)throw new Error(data.responseDetails||"Çeviri yapılamadı.");
+  output.textContent=data.responseData.translatedText||"Çeviri bulunamadı.";msg("Çeviri tamamlandı. Ücretsiz serviste günlük kullanım sınırı bulunabilir.");
+ }catch(e){msg("Çeviri hatası: "+e.message+" İnternet bağlantını kontrol et.");}finally{translatorBusy=false;id("trGo").disabled=false;}};
+ id("trGo").onclick=translate;
+ id("trSwap").onclick=()=>{if(from.value==="auto"){msg("Önce kaynak dili seçmelisin.");return}const v=from.value;from.value=to.value;to.value=v;const old=input.value;input.value=output.textContent;output.textContent=old;};
+ id("trCopy").onclick=async()=>{if(!output.textContent.trim())return;try{await navigator.clipboard.writeText(output.textContent);msg("Çeviri kopyalandı.");}catch(_){msg("Kopyalama desteklenmiyor.");}};
+ id("trSpeak").onclick=()=>{if(!output.textContent.trim())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(output.textContent);u.lang=to.value==="zh"?"zh-CN":to.value==="pt"?"pt-PT":to.value==="en"?(S.settings.accent||"en-US"):to.value;speechSynthesis.speak(u);};
+ id("trMic").onclick=()=>{const SRx=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRx){msg("Bu tarayıcı konuşma tanımayı desteklemiyor; Android Chrome ile deneyebilirsin.");return}const rec=new SRx();rec.lang=from.value==="auto"?"en-US":({zh:"zh-CN",pt:"pt-PT"}[from.value]||from.value);rec.interimResults=false;rec.maxAlternatives=1;msg("Dinliyorum…");rec.onresult=e=>{input.value=e.results[0][0].transcript;msg("Konuşma metne dönüştürüldü. Çevir'e dokun.");};rec.onerror=e=>msg("Mikrofon hatası: "+e.error);try{rec.start()}catch(e){msg("Mikrofon başlatılamadı: "+e.message)}};
+ id("trCamera").onclick=()=>id("trImageFile").click();id("trDoc").onclick=()=>id("trDocFile").click();
+ const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("OCR/belge bileşeni yüklenemedi."));document.head.appendChild(s);});
+ id("trImageFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;msg("Görseldeki yazı okunuyor… İlk kullanımda OCR motoru yüklenir.");try{
+  if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+  const lang=from.value==="auto"?"eng":({tr:"tur",de:"deu",en:"eng",fr:"fra",es:"spa",it:"ita",pt:"por",ru:"rus",ar:"ara"}[from.value]||"eng");
+  const result=await Tesseract.recognize(file,lang,{logger:m=>{if(m.status==="recognizing text")msg("Görsel okunuyor… %"+Math.round((m.progress||0)*100));}});
+  input.value=result.data.text.trim();msg(input.value?"Metin alındı. Çevirmek için Çevir'e dokun.":"Görselden metin çıkarılamadı.");
+ }catch(err){msg("Görsel okunamadı: "+err.message)}finally{e.target.value="";}};
+ id("trDocFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;msg("Belge okunuyor…");try{
+  if(file.type==="text/plain"||/\.(txt|md)$/i.test(file.name))input.value=await file.text();
+  else if(file.type==="application/pdf"||/\.pdf$/i.test(file.name)){
+   if(!window.pdfjsLib)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   const bytes=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:bytes}).promise,parts=[];
+   for(let n=1;n<=Math.min(pdf.numPages,20);n++){const page=await pdf.getPage(n),content=await page.getTextContent();parts.push(content.items.map(x=>x.str).join(" "));}
+   input.value=parts.join("\n\n").trim();if(!input.value)throw new Error("PDF taranmış görüntülerden oluşuyor. Sayfaları fotoğraf olarak yükleyip OCR yapabilirsin.");
+   if(pdf.numPages>20)msg("İlk 20 sayfanın metni alındı; uzun belgeyi parçalara ayırabilirsin.");
+  }else throw new Error("Şimdilik fotoğraf, TXT/MD veya metin tabanlı PDF destekleniyor.");
+  if(input.value)msg("Belgeden metin alındı. Çevir'e dokun.");
+ }catch(err){msg("Belge okunamadı: "+err.message)}finally{e.target.value="";}};
+}
 
 /* ================= soru üreticiler ================= */
 function distract(it,field,n=3){
@@ -2185,7 +2249,7 @@ function drawWords(){
 let PLAYING=false;
 VIEWS.read=sub=>{
  if(sub)return openReading(sub);
- let h=`<div class="card"><b>Okuma metinleri</b><div class="small muted">Her kelimeye dokunarak okunuşunu ve anlamını öğren. Metni baştan sona dinleyebilir, Türkçesini açıp kapatabilirsin.</div></div>`;
+ let h=`<div class="card"><b>Okuma kütüphanesi · ${READINGS.length} hikâye</b><div class="small muted">Her kelimeye dokunarak okunuşunu ve anlamını öğren. Metni baştan sona dinleyebilir, Türkçesini açıp kapatabilirsin.</div></div>`;
  LEVELS.forEach(L=>{h+=`<h2 class="sec">${L}</h2><div class="card list">`+READINGS.filter(r=>r.lvl===L).map(r=>`<div class="item" data-r="${r.id}" style="cursor:pointer"><div class="grow"><b>${esc(r.t)}</b><div class="small muted">${r.s.length} cümle</div></div>${S.readings[r.id]?'<span class="done">✓</span>':"<span class='muted'>›</span>"}</div>`).join("")+"</div>"});
  main().innerHTML=h;$$("[data-r]").forEach(e=>e.onclick=()=>openReading(e.dataset.r));
 };
