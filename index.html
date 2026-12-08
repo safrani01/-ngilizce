@@ -1714,6 +1714,50 @@ body:`<p>İngilizcede yazılış ile okunuş çoğu zaman farklıdır. Bu yüzde
 <div class="tip">Telaffuz alıştırmasında (Alıştırma › Telaffuz) mikrofona konuşun; uygulama ne duyduğunu yazar ve sizi puanlar. Gölge tekniği: cümleyi dinleyin, hemen ardından aynı ritimle tekrar edin.</div>`,
 ex:[["I think this is three.","Bence bu üç."],["We want very warm water.","Çok ılık su istiyoruz."],["The ship is full of sheep.","Gemi koyun dolu."],["I know the answer.","Cevabı biliyorum."],["I wanted to listen.","Dinlemek istedim."],["This hotel is beautiful.","Bu otel çok güzel."]],
 q:[{m:"“know” kelimesinde hangi harf okunmaz?",o:["k","n","w (sondaki)"],a:0},{m:"“hour” nasıl başlar?",o:["“a” sesiyle (h okunmaz)","“h” sesiyle","“y” sesiyle"],a:0},{m:"“wanted” kelimesinin -ed sonu nasıl okunur?",o:["/ɪd/ (id)","/t/","/d/"],a:0},{m:"“beautiful” kelimesinde vurgu hangi hecede?",o:["BEAU","ti","ful"],a:0}]});
+/* ================= SIFIRDAN BAŞLAYANLAR İÇİN A1 TEMEL YOLU ================= */
+GRAMMAR.unshift(
+{id:"a1-start-order",lvl:"A1",t:"1. İngilizceye ilk adım: cümle düzeni",s:"Özne + fiil + tamamlayıcı",
+body:`<p>İngilizcede en temel cümle sırası <b>Özne + Fiil + Nesne/Tamamlayıcı</b> şeklindedir. Türkçede fiil genellikle sonda olsa da İngilizcede öznenin hemen ardından gelir.</p><table><tr><th>Özne</th><th>Fiil</th><th>Tamamlayıcı</th></tr><tr><td>I</td><td>like</td><td>tea.</td></tr><tr><td>She</td><td>works</td><td>here.</td></tr><tr><td>We</td><td>learn</td><td>English.</td></tr></table><p><i>I learn English.</i> = İngilizce öğreniyorum.</p><div class="tip">İngilizce cümlede çoğu zaman özneyi atlayamayız. “Am happy” değil, “I am happy” deriz.</div>`,
+ex:[["I learn English.","İngilizce öğreniyorum."],["She likes music.","O müziği sever."],["We live in Germany.","Almanya'da yaşıyoruz."],["They drink water.","Su içerler."]],
+q:[{m:"Doğru cümle hangisi?",o:["I speak English.","Speak I English.","English I speak am."],a:0},{f:"She ___ music.",a:["likes"]},{m:"İngilizcede fiil genellikle nerede bulunur?",o:["Özneden sonra","Her zaman en sonda","Özneden önce"],a:0}]},
+{id:"a1-subject-pronouns",lvl:"A1",t:"2. Şahıs zamirleri: I, you, he, she…",s:"Cümlede özneyi tanıyalım",
+body:`<p>Şahıs zamirleri, cümlede işi yapan kişiyi veya varlığı gösterir.</p><table><tr><th>İngilizce</th><th>Türkçe</th></tr><tr><td>I</td><td>Ben</td></tr><tr><td>You</td><td>Sen / Siz</td></tr><tr><td>He</td><td>O (erkek)</td></tr><tr><td>She</td><td>O (kadın)</td></tr><tr><td>It</td><td>O (eşya / hayvan)</td></tr><tr><td>We</td><td>Biz</td></tr><tr><td>They</td><td>Onlar</td></tr></table><div class="tip">İngilizcede “I” zamiri daima büyük yazılır. “You” hem tekil hem çoğul olabilir.</div>`,
+ex:[["I am Ali.","Ben Ali'yim."],["She is my sister.","O benim kız kardeşim."],["They are students.","Onlar öğrenciler."],["It is a book.","O bir kitap."]],
+q:[{m:"Ayşe için hangi zamir kullanılır?",o:["She","He","It"],a:0},{m:"“Biz” hangisidir?",o:["We","They","You"],a:0},{f:"Mehmet is my brother. ___ is kind.",a:["He"]}]},
+{id:"a1-be-basics",lvl:"A1",t:"3. To be: am / is / are – olumlu cümle",s:"Ben …im, sen …sin, o …",
+body:`<p><b>To be</b> Türkçedeki “-im, -sin, -dir” veya “olmak” anlamını karşılar. İngilizcede cümlede mutlaka kullanılır.</p><table><tr><th>Özne</th><th>To be</th><th>Örnek</th></tr><tr><td>I</td><td>am</td><td>I am ready.</td></tr><tr><td>He / She / It</td><td>is</td><td>She is happy.</td></tr><tr><td>You / We / They</td><td>are</td><td>They are here.</td></tr></table><p>Kısaltmalar: I'm, he's, she's, it's, you're, we're, they're.</p><div class="tip">“Ben mutluyum” = <b>I am happy.</b> İngilizcede “I happy” diyemeyiz.</div>`,
+ex:[["I am tired.","Yorgunum."],["You are kind.","Naziksin."],["He is a doctor.","O doktor."],["We are at home.","Evdeyiz."]],
+q:[{f:"I ___ a beginner.",a:["am"]},{f:"My mother ___ kind.",a:["is"]},{f:"They ___ ready.",a:["are"]}]},
+{id:"a1-be-negative",lvl:"A1",t:"4. To be: olumsuz cümle",s:"am not / isn't / aren't",
+body:`<p>Olumsuz yapmak için <b>not</b> kelimesini am/is/are fiilinden sonra getiririz.</p><ul><li>I am not tired. = Yorgun değilim.</li><li>He is not (isn't) here. = O burada değil.</li><li>They are not (aren't) ready. = Hazır değiller.</li></ul><div class="tip">“Not” başka bir yere değil, to be fiilinin hemen arkasına gelir.</div>`,
+ex:[["I am not hungry.","Aç değilim."],["She isn't at work.","O işte değil."],["We aren't late.","Geç kalmadık."]],
+q:[{f:"He ___ not a teacher.",a:["is"]},{m:"“Yorgun değilim” hangisi?",o:["I am not tired.","I not am tired.","I do not tired."],a:0},{f:"You ___ (are) not alone.",a:["are"]}]},
+{id:"a1-be-questions",lvl:"A1",t:"5. To be: soru cümlesi",s:"Am I? Is he? Are you?",
+body:`<p>To be ile soru yaparken <b>am / is / are</b> cümlenin başına geçer.</p><table><tr><th>Olumlu</th><th>Soru</th></tr><tr><td>You are ready.</td><td>Are you ready?</td></tr><tr><td>She is at home.</td><td>Is she at home?</td></tr><tr><td>I am late.</td><td>Am I late?</td></tr></table><p>Kısa cevap: <i>Yes, I am.</i> / <i>No, I'm not.</i></p>`,
+ex:[["Are you a student?","Öğrenci misin?"],["Is he your brother?","O senin kardeşin mi?"],["Are they at home?","Evde mi onlar?"]],
+q:[{m:"___ she happy?",o:["Is","Are","Am"],a:0},{m:"___ you ready?",o:["Are","Is","Am"],a:0},{m:"“Evet, öyleyim.”",o:["Yes, I am.","Yes, I is.","Yes, I do."],a:0}]},
+{id:"a1-articles-basics",lvl:"A1",t:"6. A / An: belirsiz tanımlıklar",s:"Bir kitap, bir elma",
+body:`<p><b>a</b> ve <b>an</b>, tekil ve sayılabilen isimlerden önce kullanılır. Türkçedeki “bir” anlamına yakındır.</p><ul><li>Ünsüz <b>ses</b> ile başlayanlarda a: a book, a car, a teacher.</li><li>Ünlü <b>ses</b> ile başlayanlarda an: an apple, an egg, an hour.</li></ul><p>Önemli olan harf değil, kelimenin başlangıç sesidir: <i>a university</i> ama <i>an umbrella</i>.</p>`,
+ex:[["I have a dog.","Bir köpeğim var."],["She eats an apple.","Bir elma yer."],["He is a teacher.","O bir öğretmen."]],
+q:[{f:"___ orange",a:["an"]},{f:"___ book",a:["a"]},{m:"Doğru kullanım hangisi?",o:["an hour","a hour","an university"],a:0}]},
+{id:"a1-plurals-basics",lvl:"A1",t:"7. İsimlerin çoğulu",s:"-s / -es ve temel düzensizler",
+body:`<p>Birden fazla şeyden söz ederken çoğu isme <b>-s</b> ekleriz: book → books, car → cars.</p><p>-s, -sh, -ch, -x ile bitenlere genellikle <b>-es</b> eklenir: bus → buses, watch → watches.</p><p>En sık düzensiz çoğullar: child → children, man → men, woman → women, person → people.</p>`,
+ex:[["Two books are on the table.","Masada iki kitap var."],["The children are happy.","Çocuklar mutlu."],["Three buses stop here.","Burada üç otobüs durur."]],
+q:[{f:"one cat, two ___",a:["cats"]},{f:"one box, two ___",a:["boxes"]},{f:"one child, three ___",a:["children"]}]},
+{id:"a1-present-simple-basics",lvl:"A1",t:"8. Present Simple: geniş zaman",s:"Alışkanlıklar ve genel doğrular",
+body:`<p><b>Present Simple</b>, alışkanlıkları, rutinleri ve genel doğruları anlatır.</p><p>I / You / We / They ile fiilin yalın hâli kullanılır: <i>I work.</i> He / She / It ile fiile genellikle <b>-s</b> eklenir: <i>She works.</i></p><table><tr><th>Özne</th><th>Örnek</th></tr><tr><td>I / You / We / They</td><td>They live here.</td></tr><tr><td>He / She / It</td><td>He lives here.</td></tr></table><div class="tip">He, she, it ile -s ekini unutma: He work değil, He works.</div>`,
+ex:[["I drink tea every morning.","Her sabah çay içerim."],["She works in a hospital.","O bir hastanede çalışır."],["They play football on Sundays.","Pazar günleri futbol oynarlar."]],
+q:[{f:"He ___ (work) here.",a:["works"]},{f:"I ___ (like) coffee.",a:["like"]},{m:"She ___ English every day.",o:["studies","study","studys"],a:0}]},
+{id:"a1-present-simple-negative",lvl:"A1",t:"9. Present Simple: olumsuz ve soru",s:"don't / doesn't – Do / Does",
+body:`<p>Geniş zamanda olumsuz cümle için <b>don't</b> veya <b>doesn't</b> kullanılır.</p><ul><li>I don't work on Sunday. = Pazar günü çalışmam.</li><li>She doesn't drive. = Araba kullanmaz.</li></ul><p>Soru için <b>Do / Does</b> başa gelir: <i>Do you speak English?</i> / <i>Does he live here?</i></p><div class="tip">Does kullanıldığında ana fiile -s eklenmez: Does she work? (Does she works? yanlış.)</div>`,
+ex:[["I don't drink coffee.","Kahve içmem."],["He doesn't live here.","Burada yaşamıyor."],["Do you speak German?","Almanca konuşur musun?"],["Does she work today?","O bugün çalışıyor mu?"]],
+q:[{f:"She ___ like tea.",a:["doesn't"]},{m:"___ you work here?",o:["Do","Does","Are"],a:0},{m:"Does he ___ English?",o:["speak","speaks","speaking"],a:0}]},
+{id:"a1-can-basics",lvl:"A1",t:"10. Can: yapabilmek",s:"Yetenek ve rica",
+body:`<p><b>Can</b>, yetenek ve imkân bildirir. Bütün öznelerle aynı kalır ve ardından fiilin yalın hâli gelir.</p><p>Olumlu: <i>I can swim.</i><br>Olumsuz: <i>I cannot (can't) swim.</i><br>Soru: <i>Can you swim?</i></p><div class="tip">Can'den sonra “to” veya fiile -s gelmez: She can speak. / Can he drive?</div>`,
+ex:[["I can cook.","Yemek yapabilirim."],["She can't drive.","Araba kullanamaz."],["Can you help me?","Bana yardım edebilir misin?"]],
+q:[{f:"He can ___ (swim).",a:["swim"]},{m:"“Konuşamam” hangisi?",o:["I can't speak.","I don't can speak.","I can't to speak."],a:0},{m:"___ you open the window?",o:["Can","Do","Are"],a:0}]}
+);
+
 const ALLG=GRAMMAR;
 const CORPUS=[];
 GRAMMAR.forEach(g=>g.ex.forEach(e=>CORPUS.push({en:e[0],tr:e[1]})));
@@ -1872,7 +1916,9 @@ VIEWS.home=()=>{
 };
 
 /* ================= hızlı çeviri ================= */
-const TRANSLATE_LANGS=[["tr","Türkçe"],["en","English"],["de","Deutsch"],["es","Español"],["fr","Français"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["pl","Polski"],["ru","Русский"],["ar","العربية"],["zh","中文"],["ja","日本語"],["ko","한국어"],["el","Ελληνικά"]];
+const TRANSLATE_LANGS=[
+["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],["hy","Հայերեն"],["az","Azərbaycanca"],["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["ca","Català"],["ceb","Cebuano"],["zh-CN","中文（简体）"],["zh-TW","中文（繁體）"],["co","Corsu"],["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],["en","English"],["eo","Esperanto"],["et","Eesti"],["tl","Filipino"],["fi","Suomi"],["fr","Français"],["fy","Frysk"],["gl","Galego"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],["ht","Kreyòl Ayisyen"],["ha","Hausa"],["haw","ʻŌlelo Hawaiʻi"],["he","עברית"],["hi","हिन्दी"],["hmn","Hmong"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jw","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["rw","Kinyarwanda"],["ko","한국어"],["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],["mn","Монгол"],["my","မြန်မာ"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["ug","ئۇيغۇرچە"],["uz","Oʻzbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
+];
 let translatorBound=false,translatorBusy=false;
 function bindTranslator(){
  if(translatorBound)return;translatorBound=true;
@@ -1882,11 +1928,12 @@ function bindTranslator(){
  to.innerHTML=TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");to.value="en";
  const msg=t=>status.textContent=t;
  const translate=async()=>{const text=input.value.trim();if(!text){msg("Önce metin yaz veya sesle gir.");return}if(translatorBusy)return;translatorBusy=true;id("trGo").disabled=true;msg("Çeviri hazırlanıyor…");try{
-  const pair=(from.value==="auto"?"autodetect":from.value)+"|"+to.value;
-  const response=await fetch("https://api.mymemory.translated.net/get?"+new URLSearchParams({q:text,langpair:pair}));
-  if(!response.ok)throw new Error("Çeviri servisine ulaşılamadı.");const data=await response.json();
-  if(data.responseStatus!==200)throw new Error(data.responseDetails||"Çeviri yapılamadı.");
-  output.textContent=data.responseData.translatedText||"Çeviri bulunamadı.";msg("Çeviri tamamlandı. Ücretsiz serviste günlük kullanım sınırı bulunabilir.");
+  
+  const source=from.value==="auto"?"auto":from.value;
+  const url="https://translate.googleapis.com/translate_a/single?"+new URLSearchParams({client:"gtx",sl:source,tl:to.value,dt:"t",q:text});
+  const response=await fetch(url);if(!response.ok)throw new Error("Çeviri servisine ulaşılamadı.");
+  const data=await response.json();output.textContent=(data[0]||[]).map(x=>x[0]||"").join("")||"Çeviri bulunamadı.";
+  msg("Çeviri tamamlandı. Dil desteği ve erişim Google'ın çeviri hizmetine bağlıdır.");
  }catch(e){msg("Çeviri hatası: "+e.message+" İnternet bağlantını kontrol et.");}finally{translatorBusy=false;id("trGo").disabled=false;}};
  id("trGo").onclick=translate;
  id("trSwap").onclick=()=>{if(from.value==="auto"){msg("Önce kaynak dili seçmelisin.");return}const v=from.value;from.value=to.value;to.value=v;const old=input.value;input.value=output.textContent;output.textContent=old;};
@@ -2249,12 +2296,14 @@ function drawWords(){
 let PLAYING=false;
 VIEWS.read=sub=>{
  if(sub)return openReading(sub);
- let h=`<div class="card"><b>Okuma kütüphanesi · ${READINGS.length} hikâye</b><div class="small muted">Her kelimeye dokunarak okunuşunu ve anlamını öğren. Metni baştan sona dinleyebilir, Türkçesini açıp kapatabilirsin.</div></div>`;
- LEVELS.forEach(L=>{h+=`<h2 class="sec">${L}</h2><div class="card list">`+READINGS.filter(r=>r.lvl===L).map(r=>`<div class="item" data-r="${r.id}" style="cursor:pointer"><div class="grow"><b>${esc(r.t)}</b><div class="small muted">${r.s.length} cümle</div></div>${S.readings[r.id]?'<span class="done">✓</span>':"<span class='muted'>›</span>"}</div>`).join("")+"</div>"});
- main().innerHTML=h;$$("[data-r]").forEach(e=>e.onclick=()=>openReading(e.dataset.r));
+ const stories=Array.isArray(READINGS)?READINGS.filter(r=>r&&r.id&&r.t&&Array.isArray(r.s)): [];
+ let h=`<div class="card"><b>Okuma kütüphanesi · ${stories.length} hikâye</b><div class="small muted">Seviyeni seç. Hikâyeyi açıp dinleyebilir, Türkçe çeviriyi görebilir ve anlama sorularını çözebilirsin.</div></div>`;
+ LEVELS.forEach(L=>{const group=stories.filter(r=>r.lvl===L);h+=`<h2 class="sec">${L} · ${group.length} hikâye</h2><div class="card list">`+group.map(r=>`<button type="button" class="item" data-r="${r.id}" style="width:100%;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer"><span class="grow"><b>${esc(r.t)}</b><span class="small muted" style="display:block">${r.s.length} cümle · ${S.readings[r.id]?"Tamamlandı":"Okumaya başla"}</span></span>${S.readings[r.id]?'<span class="done">✓</span>':"<span class='muted'>›</span>"}</button>`).join("")+(group.length?"":"<p class='small muted'>Bu seviyede henüz hikâye yok.</p>")+"</div>"});
+ main().innerHTML=h;
+ $("[data-r]").forEach(e=>e.addEventListener("click",()=>openReading(e.dataset.r)));
 };
 function openReading(id){
- const r=READINGS.find(x=>x.id===id);PLAYING=false;
+ const r=READINGS.find(x=>x.id===id);if(!r){toast("Bu hikâye bulunamadı. Okuma kütüphanesini yeniden aç.");VIEWS.read();return}PLAYING=false;
  main().innerHTML=`<button class="back" id="bk">‹ Metinler</button>
  <div class="card"><span class="lvl ${r.lvl}">${r.lvl}</span><h2 style="margin:6px 0 10px">${esc(r.t)}</h2>
  <div class="row" style="flex-wrap:wrap"><button class="btn" id="pl">▶ Dinle</button><button class="btn soft" id="tg">Türkçe: ${S.settings.showTr===false?"Kapalı":"Açık"}</button></div>
