@@ -1736,7 +1736,7 @@ function exampleFor(en){
 const KEY="ingilizceYolu_v1";
 const DEF={settings:{language:"tr",accent:"en-US",voice:"",rate:0.9,goal:30,newPerDay:5,level:"A1",dark:false},cards:{},lessons:{},readings:{},xp:{},daily:{}};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S=Object.assign(structuredClone(DEF),S);S.settings=Object.assign({},DEF.settings,S.settings);if(!UI_LANGS.some(x=>x.id===S.settings.language))S.settings.language="tr";
+S=Object.assign(structuredClone(DEF),S);S.settings=Object.assign({},DEF.settings,S.settings);if(!["tr","de","es","fr","ar","pt","ru"].includes(S.settings.language))S.settings.language="tr";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* SRS: Leitner kutuları */
