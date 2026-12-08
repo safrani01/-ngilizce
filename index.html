@@ -1919,12 +1919,21 @@ VIEWS.home=()=>{
 const TRANSLATE_LANGS=[
 ["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],["hy","Հայերեն"],["az","Azərbaycanca"],["eu","Euskara"],["be","Беларуская"],["bn","বাংলা"],["bs","Bosanski"],["bg","Български"],["ca","Català"],["ceb","Cebuano"],["zh-CN","中文（简体）"],["zh-TW","中文（繁體）"],["co","Corsu"],["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["nl","Nederlands"],["en","English"],["eo","Esperanto"],["et","Eesti"],["tl","Filipino"],["fi","Suomi"],["fr","Français"],["fy","Frysk"],["gl","Galego"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["gu","ગુજરાતી"],["ht","Kreyòl Ayisyen"],["ha","Hausa"],["haw","ʻŌlelo Hawaiʻi"],["he","עברית"],["hi","हिन्दी"],["hmn","Hmong"],["hu","Magyar"],["is","Íslenska"],["ig","Igbo"],["id","Bahasa Indonesia"],["ga","Gaeilge"],["it","Italiano"],["ja","日本語"],["jw","Basa Jawa"],["kn","ಕನ್ನಡ"],["kk","Қазақша"],["km","ខ្មែរ"],["rw","Kinyarwanda"],["ko","한국어"],["ku","Kurdî"],["ky","Кыргызча"],["lo","ລາວ"],["la","Latina"],["lv","Latviešu"],["lt","Lietuvių"],["lb","Lëtzebuergesch"],["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["ml","മലയാളം"],["mt","Malti"],["mi","Māori"],["mr","मराठी"],["mn","Монгол"],["my","မြန်မာ"],["ne","नेपाली"],["no","Norsk"],["ny","Chichewa"],["or","ଓଡ଼ିଆ"],["ps","پښتو"],["fa","فارسی"],["pl","Polski"],["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],["sm","Gagana Samoa"],["gd","Gàidhlig"],["sr","Српски"],["st","Sesotho"],["sn","Shona"],["sd","سنڌي"],["si","සිංහල"],["sk","Slovenčina"],["sl","Slovenščina"],["so","Soomaali"],["es","Español"],["su","Basa Sunda"],["sw","Kiswahili"],["sv","Svenska"],["tg","Тоҷикӣ"],["ta","தமிழ்"],["tt","Татарча"],["te","తెలుగు"],["th","ไทย"],["tr","Türkçe"],["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["ug","ئۇيغۇرچە"],["uz","Oʻzbekcha"],["vi","Tiếng Việt"],["cy","Cymraeg"],["xh","isiXhosa"],["yi","ייִדיש"],["yo","Yorùbá"],["zu","isiZulu"]
 ];
+// Alfabeleri Latin alfabesinden farklı olan diller için Türkçe dil adı parantez içinde gösterilir.
+const TRANSLATE_SCRIPT_NAMES={
+ am:"Amharca",ar:"Arapça",hy:"Ermenice",be:"Belarusça",bn:"Bengalce",bg:"Bulgarca",zh-CN:"Basitleştirilmiş Çince",zh-TW:"Geleneksel Çince",el:"Yunanca",gu:"Guceratça",he:"İbranice",hi:"Hintçe",ja:"Japonca",ka:"Gürcüce",kn:"Kannadaca",kk:"Kazakça",km:"Kmerce",ko:"Korece",ky:"Kırgızca",lo:"Laoca",mk:"Makedonca",ml:"Malayalamca",mr:"Marathice",mn:"Moğolca",my:"Burmaca",ne:"Nepalce",or:"Odiya",ps:"Peştuca",fa:"Farsça",pa:"Pencapça",ru:"Rusça",sr:"Sırpça",sd:"Sindhice",si:"Sinhala",ta:"Tamilce",tt:"Tatarca",te:"Teluguca",th:"Tayca",uk:"Ukraynaca",ur:"Urduca",ug:"Uygurca",yi:"Yidiş"
+};
+function translateLanguageLabel(language){
+ const nativeName=language[1],turkishName=TRANSLATE_SCRIPT_NAMES[language[0]];
+ return turkishName?nativeName+" ("+turkishName+")":nativeName;
+}
+
 let translatorBound=false,translatorBusy=false;
 function bindTranslator(){
  if(translatorBound)return;translatorBound=true;
  const id=x=>document.getElementById(x),from=id("trFrom"),to=id("trTo"),input=id("trInput"),output=id("trOutput"),status=id("trStatus");
  if(!from||!to)return;
- from.innerHTML='<option value="auto">Otomatik algıla</option>'+TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");
+ from.innerHTML='<option value="auto">Otomatik algıla</option>'+TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+translateLanguageLabel(x)+'</option>').join("");
  to.innerHTML=TRANSLATE_LANGS.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("");to.value="en";
  const msg=t=>status.textContent=t;
  const translate=async()=>{const text=input.value.trim();if(!text){msg("Önce metin yaz veya sesle gir.");return}if(translatorBusy)return;translatorBusy=true;id("trGo").disabled=true;msg("Çeviri hazırlanıyor…");try{
