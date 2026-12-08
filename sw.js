@@ -1,6 +1,6 @@
 // İngilizce Yolu – güvenli çevrimdışı önbellek
-const CACHE="ingilizce-yolu-2026-12-08-v3";
-const CORE=["./","./index.html","./manifest.webmanifest","./logo.svg"];
+const CACHE="ingilizce-yolu-2026-12-08-v4";
+const CORE=["./","./index.html","./manifest.webmanifest","./logo.svg","./english-academy.webp"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
