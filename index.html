@@ -2807,7 +2807,13 @@ function openSettings(){
 let INSTALL=null;
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ let hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadController){hadController=false;location.reload()}});
+ const refreshServiceWorker=async()=>{try{const reg=await navigator.serviceWorker.register("./sw.js");await reg.update()}catch(_){}};
+ addEventListener("load",refreshServiceWorker);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshServiceWorker()});
+}
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e;if(TAB==="home"&&!$("#runner.open"))VIEWS.home()});
 addEventListener("appinstalled",()=>{INSTALL=null;toast("Uygulama telefona kuruldu ✓");if(TAB==="home")VIEWS.home()});
 function installApp(){
