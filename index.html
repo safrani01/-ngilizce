@@ -2135,11 +2135,22 @@ RENDER.pic=(Q,B)=>{
 RENDER.mc=(Q,B)=>{
  const en=Q.dir==="en";
  B.innerHTML=`<div class="qlabel">${Q.label}</div><div class="row"><div class="qprompt ${en?"en":""} grow">${esc(Q.prompt)}</div>${en?spk(Q.prompt):""}</div>
- <div class="opts">${Q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
- if(en)speak(Q.prompt);setFoot("");
- $$(".opt",B).forEach(b=>b.onclick=()=>{if(RQ.answered)return;const i=+b.dataset.i,ok=i===Q.ans;
-  b.classList.add(ok?"ok":"bad");$(".opt",B)[Q.ans].classList.add("ok");
-  feedback(ok,`${esc(Q.it.en)} ${spk(Q.it.en,"sm")} — ${esc(Q.it.tr)}`,en?null:Q.it.en)});
+ <div class="opts">${Q.opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+ if(en)speak(Q.prompt);
+ setFoot("");
+ B.onclick=e=>{
+  const button=e.target.closest(".opt");
+  if(!button||!B.contains(button)||!RQ||RQ.answered)return;
+  const i=Number(button.dataset.i);
+  if(!Number.isInteger(i)||i<0||i>=Q.opts.length)return;
+  const options=$$(".opt",B);
+  options.forEach((option,index)=>{
+   option.disabled=true;
+   if(index===Q.ans)option.classList.add("ok");
+   else if(index===i)option.classList.add("bad");
+  });
+  feedback(i===Q.ans,`${esc(Q.it.en)} ${spk(Q.it.en,"sm")} — ${esc(Q.it.tr)}`,en?null:Q.it.en);
+ };
 };
 function typeUI(B,label,top,answers,show,sayAfter){
  B.innerHTML=`<div class="qlabel">${label}</div>${top}<input class="inp" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizcesini yaz…"><button class="hint" id="hintB">💡 İpucu</button><div id="hintT" class="muted"></div>`;
