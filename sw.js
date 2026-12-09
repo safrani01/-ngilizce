@@ -1,5 +1,5 @@
 // English Academy – app-shell cache
-const CACHE="ingilizce-yolu-2026-12-09-translation-fix-v15";
+const CACHE="ingilizce-yolu-2026-12-09-translation-fix-v16";
 const CORE=["./","./index.html","./manifest.webmanifest","./english-academy-icon.webp"];
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{
