@@ -1907,7 +1907,7 @@ VIEWS.home=()=>{
   <div class="langrow"><select id="trFrom" aria-label="Kaynak dil"><option value="auto">Otomatik algıla</option></select><button class="swap" id="trSwap" title="Dilleri değiştir">⇄</button><select id="trTo" aria-label="Hedef dil"></select></div>
   <textarea id="trInput" placeholder="Çevirmek istediğin metni buraya yaz..." maxlength="5000"></textarea>
   <div class="tools"><button class="btn" id="trGo">Çevir</button><button class="btn soft" id="trMic">🎙️ Konuş</button><button class="btn soft" id="trCamera">📷 Kamera / Fotoğraf</button><button class="btn soft" id="trDoc">📄 Belge</button></div>
-  <input id="trImageFile" type="file" accept="image/*" capture="environment" hidden><input id="trDocFile" type="file" accept=".pdf,.txt,.md" hidden>
+  <input id="trImageFile" type="file" accept="image/*" hidden><input id="trDocFile" type="file" accept=".pdf,.txt,.md" hidden>
   <div class="small muted" style="margin:12px 0 6px">Çeviri sonucu</div><div class="result" id="trOutput" aria-live="polite"></div>
   <div class="tools"><button class="btn soft" id="trCopy">📋 Kopyala</button><button class="btn soft" id="trSpeak">🔊 Seslendir</button></div>
   <div class="status" id="trStatus">Metin çevirisi internet bağlantısı gerektirir. Görsel OCR ve PDF metin çıkarma ilk kullanımda ek bileşen yükler.</div>
