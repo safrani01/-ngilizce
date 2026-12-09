@@ -2733,10 +2733,7 @@ function translateUI(){
    let mixed=trimmed;
    Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(source=>{
     if(source.length<3||!mixed.includes(source))return;
-    const escaped=source.replace(/[.*+?^${}()|[\]\\]/g,"\\Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(source=>{
-    if(source.length<3||!mixed.includes(source))return;
-    mixed=mixed.split(source).join(dict[source]);
-   });");
+    const escaped=source.replace(/[.*+?^${}()|[\\]\\\\]/g,ch=>"\\\\\\\"+ch);
     const pattern=new RegExp("(?<![\\p{L}\\p{N}])"+escaped+"(?![\\p{L}\\p{N}])","gu");
     mixed=mixed.replace(pattern,dict[source]);
    });
