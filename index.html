@@ -2098,11 +2098,11 @@ function feedback(ok,ansHtml,say,partial){
  if(Q.it&&Q.t!=="learn")grade(Q.it.id,ok);
  if(say)speak(say);
  const msg=ok?(partial?"Neredeyse! Küçük bir yazım farkı var.":pick(["Harika! ✓","Doğru! ✓","Çok iyi! ✓","Aferin! ✓"])):"Doğru cevap:";
- setFoot(`<div class="fb ${ok?"ok":"bad"}"><b>${msg}</b>${ansHtml?`<div class="ans">${ansHtml}</div>`:""}</div><button class="btn big" id="nextQ" type="button">Devam</button><div class="small muted center" style="padding:6px 0">Otomatik geçiş birkaç saniye içinde…</div>`);
+ setFoot(`<div class="fb ${ok?"ok":"bad"}"><b>${msg}</b>${ansHtml?`<div class="ans">${ansHtml}</div>`:""}</div><button class="btn big" id="nextQ" type="button">Devam</button>${ok?'<div class="small muted center" style="padding:6px 0">Otomatik geçiş birkaç saniye içinde…</div>':'<div class="small muted center" style="padding:6px 0">Doğru cevabı incele. Hazır olduğunda Devam’a dokun.</div>'}`);
  const answeredIndex=R.i;
  const advance=()=>{if(RQ===R&&R.answered&&R.i===answeredIndex)next()};
  const nextButton=$("#nextQ");if(nextButton)nextButton.onclick=advance;
- window.setTimeout(advance,2500);
+ if(ok)window.setTimeout(advance,2500);
 }
 function next(){RQ.i++;renderQ()}
 function finish(){
