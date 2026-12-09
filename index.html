@@ -2138,7 +2138,7 @@ RENDER.mc=(Q,B)=>{
  <div class="opts">${Q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
  if(en)speak(Q.prompt);setFoot("");
  $$(".opt",B).forEach(b=>b.onclick=()=>{if(RQ.answered)return;const i=+b.dataset.i,ok=i===Q.ans;
-  b.classList.add(ok?"ok":"bad");$$$(".opt",B)[Q.ans].classList.add("ok");
+  b.classList.add(ok?"ok":"bad");$(".opt",B)[Q.ans].classList.add("ok");
   feedback(ok,`${esc(Q.it.en)} ${spk(Q.it.en,"sm")} — ${esc(Q.it.tr)}`,en?null:Q.it.en)});
 };
 function typeUI(B,label,top,answers,show,sayAfter){
