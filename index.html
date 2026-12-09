@@ -2733,9 +2733,13 @@ function translateUI(){
    let mixed=trimmed;
    Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(source=>{
     if(source.length<3||!mixed.includes(source))return;
-    const escaped=source.replace(/[.*+?^${}()|[\\]\\\\]/g,ch=>"\\\\\\\"+ch);
-    const pattern=new RegExp("(?<![\\p{L}\\p{N}])"+escaped+"(?![\\p{L}\\p{N}])","gu");
-    mixed=mixed.replace(pattern,dict[source]);
+    const isWordChar=ch=>!!ch&&/[\\p{L}\\p{N}]/u.test(ch);
+    let at=0,last=0,out="",found=false;
+    while((at=mixed.indexOf(source,at))!==-1){
+     if(!isWordChar(mixed[at-1])&&!isWordChar(mixed[at+source.length])){out+=mixed.slice(last,at)+dict[source];last=at+source.length;found=true;}
+     at+=source.length;
+    }
+    if(found)mixed=out+mixed.slice(last);
    });
    if(mixed!==trimmed)translated=mixed;
   }
