@@ -1868,7 +1868,7 @@ function wrap(text){
 function spk(text,cls=""){return `<button class="spk ${cls}" data-say="${esc(text)}" aria-label="Dinle">🔊</button>`}
 function slow(text){return `<button class="spk sm" data-slow="${esc(text)}" aria-label="Yavaş">🐢</button>`}
 let toastT;
-function toast(html,ms=3200){const t=$("#toast");t.innerHTML=html;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms)}
+function toast(html,ms=3200){const t=$("#toast");t.innerHTML=html;translateUI();t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms)}
 document.addEventListener("click",e=>{
  const s=e.target.closest("[data-say]");if(s){e.stopPropagation();speak(s.dataset.say);return}
  const sl=e.target.closest("[data-slow]");if(sl){e.stopPropagation();speak(sl.dataset.slow,{slow:true});return}
@@ -2085,12 +2085,12 @@ function runQueue(q,opt={}){
  $("#runner").classList.add("open");document.body.style.overflow="hidden";renderQ();
 }
 function closeRunner(){speechSynthesis&&speechSynthesis.cancel();$("#runner").classList.remove("open");document.body.style.overflow="";RQ=null;nav(TAB)}
-function setFoot(html){$("#rfoot").innerHTML=html}
+function setFoot(html){$("#rfoot").innerHTML=html;translateUI()}
 function renderQ(){
  const R=RQ;$("#rprog").style.width=Math.round(R.i/R.q.length*100)+"%";
  if(R.i>=R.q.length)return finish();
  const Q=R.q[R.i];const B=$("#rbody");B.scrollTop=0;R.answered=false;
- RENDER[Q.t](Q,B);
+ RENDER[Q.t](Q,B);translateUI();
 }
 function feedback(ok,ansHtml,say,partial){
  const R=RQ;const Q=R.q[R.i];if(R.answered)return;R.answered=true;
@@ -2299,7 +2299,7 @@ function openLesson(id){
  <h2 class="sec">Örnek cümleler</h2><div class="card">${g.ex.map(e=>`<div class="ex row"><div class="grow"><div class="en">${wrap(e[0])}</div><div class="tr">${esc(e[1])}</div></div>${spk(e[0],"sm")}</div>`).join("")}</div>
  <button class="btn big" id="lq">✏️ Alıştırmaları çöz (${g.q.length} soru)</button>
  <button class="btn big ghost" style="margin-top:10px" id="lo">🧩 Örneklerle cümle kur</button>`;
- $("#bk").onclick=()=>nav("gram");
+ translateUI();$("#bk").onclick=()=>nav("gram");
  $("#lq").onclick=()=>runQueue(shuffle(g.q).map(q=>({t:"gram",q,g})),{title:g.t,onDone:R=>{const sc=Math.round(R.ok/Math.max(1,R.ok+R.bad)*100);const prev=S.lessons[g.id];
   S.lessons[g.id]={done:(prev&&prev.done)||sc>=70,score:Math.max(sc,prev?prev.score:0)}}});
  $("#lo").onclick=()=>runQueue(shuffle(g.ex).filter(e=>e[0].split(" ").length>=3).map(e=>({t:"order",en:e[0],tr:e[1]})),{title:"Cümle kurma"});
@@ -2371,10 +2371,10 @@ function filteredWords(){const q=WV.q.toLowerCase().trim();
 function drawWords(){
  const el=$("#wl");const q=WV.q.toLowerCase().trim();
  if(WV.tab==="v"){const vs=VERBS.filter(v=>!q||(v.v1+v.v2+v.v3+v.tr).toLowerCase().includes(q));
-  el.innerHTML=`<table class="vtable"><tr class="small muted"><td>V1</td><td>V2</td><td>V3</td><td>Türkçe</td></tr>${vs.map(v=>`<tr><td class="v w">${esc(v.v1)}</td><td class="v">${v.v2.split(" / ").map(f=>`<span class="w">${esc(f)}</span>`).join(" / ")}</td><td class="v">${v.v3.split(" / ").map(f=>`<span class="w">${esc(f)}</span>`).join(" / ")}</td><td class="small">${esc(v.tr)}</td></tr>`).join("")}</table>`;return}
+  el.innerHTML=`<table class="vtable"><tr class="small muted"><td>V1</td><td>V2</td><td>V3</td><td>Türkçe</td></tr>${vs.map(v=>`<tr><td class="v w">${esc(v.v1)}</td><td class="v">${v.v2.split(" / ").map(f=>`<span class="w">${esc(f)}</span>`).join(" / ")}</td><td class="v">${v.v3.split(" / ").map(f=>`<span class="w">${esc(f)}</span>`).join(" / ")}</td><td class="small">${esc(v.tr)}</td></tr>`).join("")}</table>`;translateUI();return}
  const ws=filteredWords();
  el.innerHTML=ws.length?ws.slice(0,400).map(w=>`<div class="item"><span class="word-visual">${wordVisual(w.en,w.cat)}</span><span class="dot s${status(w.id)}"></span><div class="grow" data-wsay="${esc(w.en)}" style="cursor:pointer"><b>${esc(w.en)}</b> <span class="muted">— ${esc(w.tr)}</span><div class="small muted">${w.lvl} · ${esc(w.cat)}</div></div>${spk(w.en,"sm")}</div>`).join("")+(ws.length>400?`<p class="small muted">İlk 400 sonuç gösteriliyor.</p>`:""):`<p class="muted">Sonuç bulunamadı.</p>`;
- $$("[data-wsay]",el).forEach(d=>d.onclick=()=>{speak(d.dataset.wsay);const ex=exampleFor(d.dataset.wsay);if(ex)toast(`<span>${esc(ex.en)}<br><span style="opacity:.75">${esc(ex.tr)}</span></span>`,4500)});
+ $("[data-wsay]",el).forEach(d=>d.onclick=()=>{speak(d.dataset.wsay);const ex=exampleFor(d.dataset.wsay);if(ex)toast(`<span>${esc(ex.en)}<br><span style="opacity:.75">${esc(ex.tr)}</span></span>`,4500)});translateUI();
 }
 
 /* ================= OKUMA ================= */
@@ -2396,7 +2396,7 @@ function openReading(id){
  <p class="small muted">Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.</p></div>
  <button class="btn big" id="rq">✅ Anlama sorularını çöz</button>
  <button class="btn big ghost" style="margin-top:10px" id="ro">🧩 Metinden cümle kur</button>`;
- $("#bk").onclick=()=>{PLAYING=false;speechSynthesis.cancel();nav("read")};
+ translateUI();$("#bk").onclick=()=>{PLAYING=false;speechSynthesis.cancel();nav("read")};
  $("#tg").onclick=()=>{S.settings.showTr=S.settings.showTr===false;save();$("#txt").classList.toggle("hideTr",S.settings.showTr===false);$("#tg").textContent="Türkçe: "+(S.settings.showTr===false?"Kapalı":"Açık")};
  $$(".sent").forEach(s=>s.onclick=e=>{if(!e.target.closest(".w,button"))s.classList.toggle("show")});
  $("#pl").onclick=()=>{if(PLAYING){PLAYING=false;speechSynthesis.cancel();$("#pl").textContent="▶ Dinle";$$(".sent").forEach(x=>x.classList.remove("now"));return}
@@ -2421,7 +2421,7 @@ function openPhr(cid){
  <div class="card"><div style="font-size:30px">${c.icon}</div><h2>${esc(c.t)}</h2>
  <div class="grid2"><button class="btn" id="pf">🃏 Kartlar</button><button class="btn ghost" id="px">🎯 Alıştırma</button></div></div>
  <div class="card">${it.map(p=>`<div class="ex row"><span class="dot s${status(p.id)}"></span><div class="grow"><div class="en">${wrap(p.en)}</div><div class="tr">${esc(p.tr)}</div></div>${slow(p.en)}${spk(p.en,"sm")}</div>`).join("")}</div>`;
- $("#bk").onclick=()=>nav("phr");
+ translateUI();$("#bk").onclick=()=>nav("phr");
  $("#pf").onclick=()=>runQueue(shuffle(it).map(i=>({t:"flash",it:i})),{title:c.t});
  $("#px").onclick=()=>runQueue(buildFromItems(shuffle(it).slice(0,12),["mcTr","order","listen","mcEn","speak"]).filter(q=>q.t!=="speak"||SR),{title:c.t});
 }
@@ -2512,6 +2512,29 @@ ru:{"VISUAL MEMORY":"ЗРИТЕЛЬНАЯ ПАМЯТЬ","GRAMMAR STRUCTURE":"Г�
 Object.entries(UI_VISUAL_LABELS).forEach(([lang,dict])=>Object.assign(UI_TEXT[lang],dict));
 
 
+
+const UI_MORE={
+de:{
+"Dersler":"Lektionen","Metinler":"Texte","Resimden kelimeyi bul":"Finde das Wort anhand des Bildes","Bu görselin İngilizcesi hangisi?":"Wie heißt das auf Englisch?","Kelimeyi dinle ve yüksek sesle 2-3 kez tekrar et.":"Höre dir das Wort an und wiederhole es 2–3 Mal laut.","Öğrendim, devam":"Gelernt, weiter","Kelime kaynağı":"Wortquelle","Tüm kategoriler":"Alle Kategorien","Bu listeyi kartlarla çalış":"Diese Liste mit Karteikarten lernen","Fiil çekimi alıştırması":"Übung zu Verbformen","İlk 400 sonuç gösteriliyor.":"Die ersten 400 Ergebnisse werden angezeigt.","Sonuç bulunamadı.":"Keine Ergebnisse gefunden.","Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.":"Tippe auf eine freie Stelle im Satz, um die Übersetzung einzublenden, wenn Türkisch ausgeblendet ist.","Mekânlara göre kalıp ifadeler":"Redewendungen nach Situationen","Tekrarı gelenler":"Fällige Wiederholungen","Çalıştığım kelimeler":"Meine geübten Wörter","Seviyemdeki yeni kelimeler":"Neue Wörter auf meinem Niveau","A1 kelimeleri":"A1-Wörter","A2 kelimeleri":"A2-Wörter","B1 kelimeleri":"B1-Wörter","Zorlandığım kelimeler":"Wörter, die mir schwerfallen","Telaffuz · sesli söyle":"Aussprache · laut sprechen","Önce dinle, sonra mikrofona dokunup söyle":"Höre zuerst zu und sprich dann ins Mikrofon","Duyduğum:":"Erkannt:","Öğrenme kartı · kendini dene":"Lernkarte · teste dich selbst","Anlamını düşün, sonra karta dokun":"Überlege dir die Bedeutung und tippe dann auf die Karte","Kartı çevir":"Karte umdrehen","Cümleyi kur":"Bilde den Satz","Düzensiz fiil çekimi":"Konjugation unregelmäßiger Verben","yavaş dinle":"Langsam anhören","Türkçe: Açık":"Türkisch: Ein","Türkçe: Kapalı":"Türkisch: Aus","Simgesiyle açılsın, internetsiz de çalışsın.":"Mit eigenem Symbol öffnen und auch offline nutzen."
+},
+es:{
+"Dersler":"Lecciones","Metinler":"Textos","Resimden kelimeyi bul":"Encuentra la palabra a partir de la imagen","Bu görselin İngilizcesi hangisi?":"¿Cómo se dice esto en inglés?","Kelimeyi dinle ve yüksek sesle 2-3 kez tekrar et.":"Escucha la palabra y repítela en voz alta 2 o 3 veces.","Öğrendim, devam":"Lo aprendí, continuar","Kelime kaynağı":"Fuente de vocabulario","Tüm kategoriler":"Todas las categorías","Bu listeyi kartlarla çalış":"Practicar esta lista con tarjetas","Fiil çekimi alıştırması":"Ejercicio de conjugación","İlk 400 sonuç gösteriliyor.":"Se muestran los primeros 400 resultados.","Sonuç bulunamadı.":"No se encontraron resultados.","Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.":"Toca un espacio vacío de la oración para ver la traducción cuando el turco esté oculto.","Mekânlara göre kalıp ifadeler":"Expresiones según el lugar","Tekrarı gelenler":"Pendientes de repaso","Çalıştığım kelimeler":"Palabras que he practicado","Seviyemdeki yeni kelimeler":"Palabras nuevas de mi nivel","A1 kelimeleri":"Palabras A1","A2 kelimeleri":"Palabras A2","B1 kelimeleri":"Palabras B1","Zorlandığım kelimeler":"Palabras que me cuestan","Telaffuz · sesli söyle":"Pronunciación · habla en voz alta","Önce dinle, sonra mikrofona dokunup söyle":"Primero escucha y después habla al micrófono","Duyduğum:":"He oído:","Öğrenme kartı · kendini dene":"Tarjeta de aprendizaje · ponte a prueba","Anlamını düşün, sonra karta dokun":"Piensa en el significado y después toca la tarjeta","Kartı çevir":"Voltear tarjeta","Cümleyi kur":"Forma la oración","Düzensiz fiil çekimi":"Conjugación de verbos irregulares","yavaş dinle":"Escuchar despacio","Türkçe: Açık":"Turco: Activado","Türkçe: Kapalı":"Turco: Desactivado","Simgesiyle açılsın, internetsiz de çalışsın.":"Ábrela con su propio icono y úsala sin conexión."
+},
+fr:{
+"Dersler":"Leçons","Metinler":"Textes","Resimden kelimeyi bul":"Trouver le mot à partir de l’image","Bu görselin İngilizcesi hangisi?":"Comment dit-on cela en anglais ?","Kelimeyi dinle ve yüksek sesle 2-3 kez tekrar et.":"Écoutez le mot et répétez-le à voix haute 2 ou 3 fois.","Öğrendim, devam":"J’ai appris, continuer","Kelime kaynağı":"Source de vocabulaire","Tüm kategoriler":"Toutes les catégories","Bu listeyi kartlarla çalış":"Réviser cette liste avec des cartes","Fiil çekimi alıştırması":"Exercice de conjugaison","İlk 400 sonuç gösteriliyor.":"Les 400 premiers résultats sont affichés.","Sonuç bulunamadı.":"Aucun résultat trouvé.","Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.":"Touchez un espace vide de la phrase pour voir sa traduction lorsque le turc est masqué.","Mekânlara göre kalıp ifadeler":"Expressions par situation","Tekrarı gelenler":"Révisions à faire","Çalıştığım kelimeler":"Mots que j’ai révisés","Seviyemdeki yeni kelimeler":"Nouveaux mots de mon niveau","A1 kelimeleri":"Mots A1","A2 kelimeleri":"Mots A2","B1 kelimeleri":"Mots B1","Zorlandığım kelimeler":"Mots difficiles pour moi","Telaffuz · sesli söyle":"Prononciation · parler à voix haute","Önce dinle, sonra mikrofona dokunup söyle":"Écoutez d’abord, puis parlez dans le microphone","Duyduğum:":"Ce que j’ai entendu :","Öğrenme kartı · kendini dene":"Carte d’apprentissage · testez-vous","Anlamını düşün, sonra karta dokun":"Pensez au sens, puis touchez la carte","Kartı çevir":"Retourner la carte","Cümleyi kur":"Construisez la phrase","Düzensiz fiil çekimi":"Conjugaison des verbes irréguliers","yavaş dinle":"Écouter lentement","Türkçe: Açık":"Turc : activé","Türkçe: Kapalı":"Turc : désactivé","Simgesiyle açılsın, internetsiz de çalışsın.":"Ouvrez-la avec son icône et utilisez-la hors ligne."
+},
+ar:{
+"Dersler":"الدروس","Metinler":"النصوص","Resimden kelimeyi bul":"اعثر على الكلمة من الصورة","Bu görselin İngilizcesi hangisi?":"ما اسم هذا بالإنجليزية؟","Kelimeyi dinle ve yüksek sesle 2-3 kez tekrar et.":"استمع إلى الكلمة وكررها بصوت عالٍ مرتين أو ثلاثاً.","Öğrendim, devam":"تعلمت، تابع","Kelime kaynağı":"مصدر الكلمات","Tüm kategoriler":"كل الفئات","Bu listeyi kartlarla çalış":"تدرّب على هذه القائمة بالبطاقات","Fiil çekimi alıştırması":"تمرين تصريف الأفعال","İlk 400 sonuç gösteriliyor.":"يتم عرض أول 400 نتيجة.","Sonuç bulunamadı.":"لم يتم العثور على نتائج.","Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.":"اضغط على مساحة فارغة من الجملة لإظهار ترجمتها عند إخفاء التركية.","Mekânlara göre kalıp ifadeler":"عبارات حسب المكان","Tekrarı gelenler":"بطاقات حان موعد مراجعتها","Çalıştığım kelimeler":"الكلمات التي تدربت عليها","Seviyemdeki yeni kelimeler":"كلمات جديدة في مستواي","A1 kelimeleri":"كلمات A1","A2 kelimeleri":"كلمات A2","B1 kelimeleri":"كلمات B1","Zorlandığım kelimeler":"الكلمات التي أجد صعوبة فيها","Telaffuz · sesli söyle":"النطق · تحدث بصوت عالٍ","Önce dinle, sonra mikrofona dokunup söyle":"استمع أولاً، ثم تحدث عبر الميكروفون","Duyduğum:":"ما سمعته:","Öğrenme kartı · kendini dene":"بطاقة تعلم · اختبر نفسك","Anlamını düşün, sonra karta dokun":"فكر في المعنى ثم اضغط على البطاقة","Kartı çevir":"اقلب البطاقة","Cümleyi kur":"كوّن الجملة","Düzensiz fiil çekimi":"تصريف الأفعال الشاذة","yavaş dinle":"استمع ببطء","Türkçe: Açık":"التركية: مفعّلة","Türkçe: Kapalı":"التركية: مغلقة","Simgesiyle açılsın, internetsiz de çalışsın.":"افتح التطبيق من أيقونته واستخدمه دون إنترنت."
+},
+pt:{
+"Dersler":"Lições","Metinler":"Textos","Resimden kelimeyi bul":"Encontre a palavra pela imagem","Bu görselin İngilizcesi hangisi?":"Como se diz isto em inglês?","Kelimeyi dinle ve yüksek sesle 2-3 kez tekrar et.":"Ouça a palavra e repita em voz alta 2 ou 3 vezes.","Öğrendim, devam":"Aprendi, continuar","Kelime kaynağı":"Fonte de vocabulário","Tüm kategoriler":"Todas as categorias","Bu listeyi kartlarla çalış":"Praticar esta lista com cartões","Fiil çekimi alıştırması":"Exercício de conjugação verbal","İlk 400 sonuç gösteriliyor.":"A mostrar os primeiros 400 resultados.","Sonuç bulunamadı.":"Nenhum resultado encontrado.","Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.":"Toque num espaço vazio da frase para ver a tradução quando o turco estiver oculto.","Mekânlara göre kalıp ifadeler":"Expressões por situação","Tekrarı gelenler":"Revisões pendentes","Çalıştığım kelimeler":"Palavras que pratiquei","Seviyemdeki yeni kelimeler":"Palavras novas do meu nível","A1 kelimeleri":"Palavras A1","A2 kelimeleri":"Palavras A2","B1 kelimeleri":"Palavras B1","Zorlandığım kelimeler":"Palavras difíceis para mim","Telaffuz · sesli söyle":"Pronúncia · fale em voz alta","Önce dinle, sonra mikrofona dokunup söyle":"Primeiro ouça e depois fale ao microfone","Duyduğum:":"O que ouvi:","Öğrenme kartı · kendini dene":"Cartão de aprendizagem · teste-se","Anlamını düşün, sonra karta dokun":"Pense no significado e depois toque no cartão","Kartı çevir":"Virar cartão","Cümleyi kur":"Forme a frase","Düzensiz fiil çekimi":"Conjugação de verbos irregulares","yavaş dinle":"Ouvir devagar","Türkçe: Açık":"Turco: Ativado","Türkçe: Kapalı":"Turco: Desativado","Simgesiyle açılsın, internetsiz de çalışsın.":"Abra pelo próprio ícone e use também offline."
+},
+ru:{
+"Dersler":"Уроки","Metinler":"Тексты","Resimden kelimeyi bul":"Найдите слово по изображению","Bu görselin İngilizcesi hangisi?":"Как это называется по-английски?","Kelimeyi dinle ve yüksek sesle 2-3 kez tekrar et.":"Прослушайте слово и повторите его вслух 2–3 раза.","Öğrendim, devam":"Выучил(а), продолжить","Kelime kaynağı":"Источник слов","Tüm kategoriler":"Все категории","Bu listeyi kartlarla çalış":"Учить этот список с карточками","Fiil çekimi alıştırması":"Упражнение на спряжение глаголов","İlk 400 sonuç gösteriliyor.":"Показаны первые 400 результатов.","Sonuç bulunamadı.":"Результаты не найдены.","Türkçe kapalıyken bir cümlenin çevirisini görmek için cümlenin boş bir yerine dokun.":"Нажмите на свободное место в предложении, чтобы увидеть перевод, если турецкий скрыт.","Mekânlara göre kalıp ifadeler":"Фразы по ситуациям","Tekrarı gelenler":"Карточки для повторения","Çalıştığım kelimeler":"Изученные мной слова","Seviyemdeki yeni kelimeler":"Новые слова моего уровня","A1 kelimeleri":"Слова A1","A2 kelimeleri":"Слова A2","B1 kelimeleri":"Слова B1","Zorlandığım kelimeler":"Слова, которые даются мне трудно","Telaffuz · sesli söyle":"Произношение · говорите вслух","Önce dinle, sonra mikrofona dokunup söyle":"Сначала послушайте, затем произнесите в микрофон","Duyduğum:":"Распознано:","Öğrenme kartı · kendini dene":"Учебная карточка · проверьте себя","Anlamını düşün, sonra karta dokun":"Подумайте о значении, затем нажмите на карточку","Kartı çevir":"Перевернуть карточку","Cümleyi kur":"Составьте предложение","Düzensiz fiil çekimi":"Спряжение неправильных глаголов","yavaş dinle":"Слушать медленно","Türkçe: Açık":"Турецкий: включён","Türkçe: Kapalı":"Турецкий: выключен","Simgesiyle açılsın, internetsiz de çalışsın.":"Открывайте приложение с его значка и используйте без интернета."
+}
+};
+Object.entries(UI_MORE).forEach(([lang,dict])=>Object.assign(UI_TEXT[lang],dict));
+
 const uiOriginals=new WeakMap(),uiAttributeOriginals=new WeakMap();
 function translateUI(){
  const lang=S.settings.language||"tr",dict=UI_TEXT[lang]||{};
@@ -2564,7 +2587,7 @@ function openSettings(){
  <div class="grid2"><button class="btn soft" id="bx">⬇ Yedeği indir</button><button class="btn soft" id="bi">⬆ Yedeği yükle</button></div><input type="file" id="bf" accept=".json,application/json" style="display:none">
  <button class="btn soft" style="width:100%;margin-top:18px;color:var(--bad)" id="brs">İlerlemeyi sıfırla</button>
  <p class="small muted center" style="margin-top:16px">İngilizce Yolu · A1 → B1<br>${WORDS.length} kelime · ${VERBS.length} düzensiz fiil · ${ALLG.length} gramer dersi · ${READINGS.length} okuma metni · ${PHR.length} kalıp ifade</p></div>`;
- $("#sheet").classList.add("open");
+ $("#sheet").classList.add("open");translateUI();
  const upd=()=>{save();refreshBadge();translateUI()};
  $("#sLanguage").onchange=e=>{s.language=e.target.value;upd();openSettings();nav(TAB)};
  $("#sx").onclick=()=>{$("#sheet").classList.remove("open");nav(TAB)};
