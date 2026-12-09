@@ -2092,13 +2092,14 @@ function renderQ(){
  RENDER[Q.t](Q,B);translateUI();
 }
 function feedback(ok,ansHtml,say,partial){
- const R=RQ;const Q=R.q[R.i];if(R.answered)return;R.answered=true;
+ const R=RQ;const Q=R.q[R.i];if(!R||R.answered)return;R.answered=true;
  if(ok){R.ok++;R.xp+=Q.t==="learn"?1:2}else{R.bad++;if(!R.retry.has(R.i)&&Q.t!=="speak"){R.retry.add(R.q.length);R.q.push(Q)}}
  if(Q.it&&Q.t!=="learn")grade(Q.it.id,ok);
  if(say)speak(say);
  const msg=ok?(partial?"Neredeyse! Küçük bir yazım farkı var.":pick(["Harika! ✓","Doğru! ✓","Çok iyi! ✓","Aferin! ✓"])):"Doğru cevap:";
- setFoot(`<div class="fb ${ok?"ok":"bad"}"><b>${msg}</b>${ansHtml?`<div class="ans">${ansHtml}</div>`:""}</div><button class="btn big" id="nextQ">Devam</button>`);
- $("#nextQ").onclick=next;$("#nextQ").focus();
+ setFoot(`<div class="fb ${ok?"ok":"bad"}"><b>${msg}</b>${ansHtml?`<div class="ans">${ansHtml}</div>`:""}</div><div class="small muted center" style="padding:8px 0">Sonraki alıştırma hazırlanıyor…</div>`);
+ const answeredIndex=R.i;
+ setTimeout(()=>{if(RQ===R&&R.answered&&R.i===answeredIndex)next()},1500);
 }
 function next(){RQ.i++;renderQ()}
 function finish(){
