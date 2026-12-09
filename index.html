@@ -2602,10 +2602,6 @@ function installApp(){
 }
 /* ================= başlat ================= */
 function init(){
- if(!window.__uiTranslationObserver){
-  window.__uiTranslationObserver=new MutationObserver(()=>translateUI());
-  window.__uiTranslationObserver.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
- }
  document.body.classList.toggle("dark",!!S.settings.dark);
  $("nav.tabs .in").innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
  $$("nav.tabs button").forEach(b=>b.onclick=()=>{PLAYING=false;speechSynthesis&&speechSynthesis.cancel();nav(b.dataset.t)});
