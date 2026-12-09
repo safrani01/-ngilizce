@@ -49,7 +49,7 @@ h2.sec{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.
 .translator .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .translator .tools .btn{font-size:13px;padding:9px 12px}
 .translator .result{white-space:pre-wrap;min-height:65px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
-.translator .result:empty:before{content:"Çeviri burada görünecek.";color:var(--mut)}
+.translator .result:empty:before{content:var(--translation-placeholder,"Translation will appear here");color:var(--mut)}
 .translator .status{font-size:12px;color:var(--mut);margin-top:7px;min-height:18px}
 .translator .swap{width:38px;height:40px;border-radius:10px;background:var(--line);flex:none}
 .btn:disabled{opacity:.45}
@@ -181,7 +181,7 @@ body.dark .pic-stage{background:linear-gradient(145deg,#203b3d,#403522)}
 @media(max-width:390px){.word-visual{width:42px;height:42px;font-size:24px}.flash .fc{min-height:245px}}
 </style></head>
 <body>
-<div id="app"><header class="top"><img class="brand-logo" src="english-academy-icon.webp?v=20261209" alt="English Academy"><h1>İngilizce <span>Yolu</span></h1><span class="small muted" id="xpb"></span><div class="lang-wrap"><button class="iconbtn" id="langToggle" aria-label="Dil seçimi" aria-haspopup="true" aria-expanded="false" title="Dil seçimi">🌐</button><div class="lang-menu" id="langMenu" role="menu" aria-label="Dil seçenekleri"></div></div><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
+<div id="app"><header class="top"><img class="brand-logo" src="english-academy-icon.webp?v=20261209" alt="English Academy"><h1>English Academy</h1><span class="small muted" id="xpb"></span><div class="lang-wrap"><button class="iconbtn" id="langToggle" aria-label="Dil seçimi" aria-haspopup="true" aria-expanded="false" title="Dil seçimi">🌐</button><div class="lang-menu" id="langMenu" role="menu" aria-label="Dil seçenekleri"></div></div><button class="iconbtn" id="gear" aria-label="Ayarlar">⚙️</button></header><main id="main"></main></div>
 <nav class="tabs"><div class="in"></div></nav>
 <div id="runner"><div class="rtop"><button class="iconbtn" id="rclose">✕</button><div class="prog"><i id="rprog"></i></div></div><div class="rbody" id="rbody"></div><div class="rfoot" id="rfoot"></div></div>
 <div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
@@ -1897,8 +1897,7 @@ VIEWS.home=()=>{
  const lessonsDone=ALLG.filter(g=>S.lessons[g.id]&&S.lessons[g.id].done).length;
  const doneToday=S.daily[dayKey()];
  let week="";const n=dayNum();let mx=S.settings.goal;for(let i=6;i>=0;i--)mx=Math.max(mx,S.xp[dayKey(n-i)]||0);
- const dn=["Pz","Pt","Sa","Ça","Pe","Cu","Ct"];
- for(let i=6;i>=0;i--){const v=S.xp[dayKey(n-i)]||0;const d=new Date((n-i)*86400000);week+=`<div><i style="height:${Math.round(v/mx*52)}px"></i>${dn[d.getUTCDay()]}</div>`}
+ for(let i=6;i>=0;i--){const v=S.xp[dayKey(n-i)]||0;const d=new Date((n-i)*86400000);const dayLabel=new Intl.DateTimeFormat(S.settings.language||"tr",{weekday:"short",timeZone:"UTC"}).format(d);week+=`<div><i style="height:${Math.round(v/mx*52)}px"></i>${dayLabel}</div>`}
  let lv="";LEVELS.forEach(L=>{const ws=WORDS.filter(w=>w.lvl===L),gs=ALLG.filter(g=>g.lvl===L);
   const p=(ws.filter(w=>status(w.id)===2).length+gs.filter(g=>S.lessons[g.id]&&S.lessons[g.id].done).length*8)/(ws.length+gs.length*8);
   lv+=`<div class="row" style="margin:8px 0"><span class="lvl ${L}">${L}</span><div class="bar grow"><i style="width:${Math.round(p*100)}%"></i></div><span class="small muted">%${Math.round(p*100)}</span></div>`});
@@ -2717,6 +2716,8 @@ Object.assign(UI_TEXT.de,UI_DE_COMPLETION);
 const uiOriginals=new WeakMap(),uiAttributeOriginals=new WeakMap();
 function translateUI(){
  const lang=S.settings.language||"tr",dict=UI_TEXT[lang]||{};
+ const placeholders={tr:"Çeviri burada görünecek.",de:"Die Übersetzung erscheint hier.",es:"La traducción aparecerá aquí.",fr:"La traduction apparaîtra ici.",ar:"ستظهر الترجمة هنا.",pt:"A tradução aparecerá aqui.",ru:"Здесь появится перевод."};
+ document.documentElement.style.setProperty("--translation-placeholder",JSON.stringify(placeholders[lang]||placeholders.en||"Translation will appear here"));
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -2732,7 +2733,12 @@ function translateUI(){
    let mixed=trimmed;
    Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(source=>{
     if(source.length<3||!mixed.includes(source))return;
+    const escaped=source.replace(/[.*+?^${}()|[\]\\]/g,"\\Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(source=>{
+    if(source.length<3||!mixed.includes(source))return;
     mixed=mixed.split(source).join(dict[source]);
+   });");
+    const pattern=new RegExp("(?<![\\p{L}\\p{N}])"+escaped+"(?![\\p{L}\\p{N}])","gu");
+    mixed=mixed.replace(pattern,dict[source]);
    });
    if(mixed!==trimmed)translated=mixed;
   }
