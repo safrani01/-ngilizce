@@ -2727,7 +2727,15 @@ function translateUI(){
   if(!uiOriginals.has(node))uiOriginals.set(node,node.nodeValue);
   const original=uiOriginals.get(node),trimmed=original.trim();
   if(!trimmed)continue;
-  const translated=dict[trimmed];
+  let translated=dict[trimmed];
+  if(translated===undefined){
+   let mixed=trimmed;
+   Object.keys(dict).sort((a,b)=>b.length-a.length).forEach(source=>{
+    if(source.length<3||!mixed.includes(source))return;
+    mixed=mixed.split(source).join(dict[source]);
+   });
+   if(mixed!==trimmed)translated=mixed;
+  }
   if(translated!==undefined){
    const lead=original.match(/^\\s*/)?.[0]||"",tail=original.match(/\\s*$/)?.[0]||"";
    const nextText=lead+translated+tail;if(node.nodeValue!==nextText)node.nodeValue=nextText;
